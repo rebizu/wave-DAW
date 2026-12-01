@@ -1,0 +1,270 @@
+//! The projects the program ships with: the empty project it starts on (eight tracks, the
+//! starter kit in the Channel Rack), the finished 2026 trap demo project (`demo_project`), and
+//! the small fixed song tests and benchmarks build on (`sketch_project`).
+//!
+//! The demo is a project made in the program itself and kept as `demo_project.json`. To change
+//! it, edit it in Synkopa, save it, and run `python scripts/update-demo.py <file.synkopa>`.
+
+use crate::catalog::{load_preset, new_fx};
+use crate::model::*;
+
+const TC: [&str; 10] = ["#4f8ef7", "#5aa9e6", "#69c3d6", "#47b8a8", "#5fbf8a", "#7c8cf8", "#e0a44a", "#9a8cf0", "#d9678f", "#8b93a1"];
+const COLORS: [usize; 8] = [0, 6, 5, 3, 4, 8, 9, 9];
+
+fn base(names: &[&str], ins_names: &[&str]) -> Project {
+    let mut p = Project {
+        version: PROJECT_VERSION,
+        bpm: 128.0,
+        tempo_points: vec![],
+        sig_points: vec![],
+        cc_maps: vec![],
+        tracks: vec![],
+        inserts: vec![Insert {
+            id: 0,
+            name: "Master".into(),
+            color: "#d5dae2".into(),
+            vol: VOL_UNITY,
+            pan: 0.0,
+            width: 1.0,
+            muted: false,
+            solo: false,
+            fx: vec![],
+            sends: vec![],
+            master: true,
+        }],
+        patterns: vec![],
+        sources: vec![],
+        clips: vec![],
+        loop_range: None,
+        automations: vec![],
+        comps: vec![],
+        channels: vec![],
+        notebook: Notebook::default(),
+        markers: vec![],
+        key: None,
+        scale: 1,
+        mask_ignore: vec![],
+        next_id: 1000,
+    };
+    for (i, name) in ins_names.iter().enumerate() {
+        p.inserts.push(Insert {
+            id: i as Id + 1,
+            name: (*name).into(),
+            color: TC[COLORS[i]].into(),
+            vol: VOL_UNITY,
+            pan: 0.0,
+            width: 1.0,
+            muted: false,
+            solo: false,
+            fx: vec![],
+            sends: vec![],
+            master: true,
+        });
+    }
+    for (i, name) in names.iter().enumerate() {
+        p.tracks.push(Track {
+            id: i as Id + 1,
+            name: (*name).into(),
+            color: TC[COLORS[i]].into(),
+            muted: false,
+            solo: false,
+            arm: false,
+            vol: VOL_UNITY,
+            h: 56.0,
+            insert: i as Id + 1,
+            icon: None,
+        });
+    }
+    let limiter = new_fx(900, FxKind::Limit, p.bpm);
+    p.inserts[0].fx.push(limiter);
+    p
+}
+
+/// The empty project with track n sent to insert n (a multitrack session): what tests and
+/// benchmarks that put effects on single tracks build on.
+pub fn routed_project() -> Project {
+    let mut p = base(
+        &["Track 1", "Track 2", "Track 3", "Track 4", "Track 5", "Track 6", "Track 7", "Track 8"],
+        &["Insert 1", "Insert 2", "Insert 3", "Insert 4", "Insert 5", "Insert 6", "Insert 7", "Insert 8"],
+    );
+    p.add_starter_kit();
+    // one empty pattern, as in FL Studio: the Channel Rack and the Piano roll have something to edit
+    p.patterns.push(Pattern {
+        id: 1,
+        name: "Pattern 1".into(),
+        color: TC[0].into(),
+        len: 4.0,
+        min_len: 4.0,
+        bar: 4.0,
+        notes: vec![],
+        swing: 0.0,
+        channel_loops: std::collections::BTreeMap::new(),
+    });
+    p
+}
+
+/// Playlist tracks a new project has.
+pub const EMPTY_TRACKS: usize = 30;
+
+/// What the program starts with. Playlist tracks are plain lanes, as in FL Studio: none is tied
+/// to a mixer insert (they play into the master); routing belongs to the channels, and a track
+/// is sent to an insert by hand. As in FL Studio's default template, the starter kit's Kick,
+/// Clap, Hat and Snare play into inserts 1-4, named after them, so a fader or an effect there
+/// acts on the drum at once.
+pub fn empty_project() -> Project {
+    let mut p = routed_project();
+    for t in &mut p.tracks {
+        t.insert = 0;
+    }
+    // room to arrange from the start (FL Studio opens with many empty tracks): the first eight
+    // keep their colours, the rest are plain lanes like a track added later
+    for i in p.tracks.len()..EMPTY_TRACKS {
+        p.tracks.push(Track {
+            id: i as Id + 1,
+            name: format!("Track {}", i + 1),
+            color: "#8b93a1".into(),
+            muted: false,
+            solo: false,
+            arm: false,
+            vol: VOL_UNITY,
+            h: 56.0,
+            insert: 0,
+            icon: None,
+        });
+    }
+    let kit: Vec<(Id, String)> = p.channels.iter().take(STARTER_KIT.len()).map(|c| (c.id, c.name.clone())).collect();
+    for (i, (ch, name)) in kit.into_iter().enumerate() {
+        let ins = i as Id + 1;
+        if let Some(c) = p.channels.iter_mut().find(|c| c.id == ch) {
+            c.insert = Some(ins);
+        }
+        if let Some(m) = p.inserts.iter_mut().find(|m| m.id == ins) {
+            m.name = name;
+        }
+    }
+    p
+}
+
+/// A sketch of a song: three short patterns (beat, hats, bass line) on the starter kit plus
+/// a gated 808 bass, with a vocal chain and a drum-bus compressor. Small and fixed: tests,
+/// benchmarks and examples build on it.
+pub fn sketch_project() -> Project {
+    let mut p = base(
+        &["Drums", "Hats", "Bass", "Pad", "Perc", "Vocal", "Track 7", "Track 8"],
+        &["Drums", "Hats", "Bass", "Pad", "Perc", "Vocal", "Insert 7", "Insert 8"],
+    );
+    p.tracks[5].arm = true;
+    let [kick, clap, hat, _snare] = p.add_starter_kit();
+    let bass = p.factory_channel("bass-808.flac").expect("a standard-library file");
+    for c in p.channels.iter_mut().filter(|c| c.id == bass) {
+        c.name = "Bass".into();
+        if let ChannelSrc::Sample { sampler, .. } = &mut c.src {
+            sampler.env = true;
+        }
+    }
+    let n = |c: Id, step: f32, len: f32, key: Option<u8>| Note::new(c, step, len, key);
+    p.patterns = vec![
+        Pattern {
+            id: 1,
+            name: "Beat".into(),
+            color: "#4f8ef7".into(),
+            len: 4.0,
+            min_len: 4.0,
+            bar: 4.0,
+            notes: [(0., kick), (4., kick), (8., kick), (12., kick), (10., kick), (4., clap), (12., clap)]
+                .iter()
+                .map(|&(s, i)| Note::trigger(i, s, None))
+                .collect(),
+            swing: 0.0,
+            channel_loops: std::collections::BTreeMap::new(),
+        },
+        Pattern {
+            id: 2,
+            name: "Hats".into(),
+            color: "#e0a44a".into(),
+            len: 4.0,
+            min_len: 4.0,
+            bar: 4.0,
+            notes: [2., 6., 10., 14., 15., 7.].iter().map(|&s| Note::trigger(hat, s, None)).collect(),
+            swing: 0.0,
+            channel_loops: std::collections::BTreeMap::new(),
+        },
+        Pattern {
+            id: 3,
+            name: "Bass".into(),
+            color: "#7c8cf8".into(),
+            len: 8.0,
+            min_len: 4.0,
+            bar: 4.0,
+            notes: [
+                (0., 3., 33),
+                (4., 2., 33),
+                (6., 2., 40),
+                (8., 4., 36),
+                (14., 2., 38),
+                (16., 3., 29),
+                (20., 2., 29),
+                (22., 2., 36),
+                (24., 6., 31),
+                (30., 2., 34),
+            ]
+            .iter()
+            .map(|&(s, l, k)| n(bass, s, l, Some(k)))
+            .collect(),
+            swing: 0.0,
+            channel_loops: std::collections::BTreeMap::new(),
+        },
+    ];
+    let clip = |id, track, start, len, pat| Clip {
+        id,
+        track,
+        start,
+        len,
+        offset: 0.0,
+        kind: ClipKind::Pat,
+        source: pat,
+        muted: false,
+        gain: 0.0,
+        fade_in: 0.0,
+        fade_out: 0.0,
+        pan: 0.0,
+        norm: false,
+        rev: false,
+        tune: None,
+        stretch: 1.0,
+        resample: false,
+        follow_tempo: false,
+        pitch: 0.0,
+        insert: None,
+        root: crate::model::CLIP_ROOT,
+        warp: Vec::new(),
+    };
+    p.clips = vec![clip(1, 0, 0.0, 16.0, 1), clip(2, 0, 16.0, 16.0, 1), clip(3, 1, 8.0, 24.0, 2), clip(4, 2, 0.0, 32.0, 3)];
+    // Vocal chain: EQ (custom) → comp → reverb, drum bus comp.
+    let mut eq = new_fx(902, FxKind::Eq, p.bpm);
+    load_preset(&mut eq, 1, p.bpm);
+    p.inserts[6].fx = vec![eq, new_fx(903, FxKind::Comp, p.bpm), new_fx(904, FxKind::Reverb, p.bpm)];
+    let mut comp = new_fx(905, FxKind::Comp, p.bpm);
+    load_preset(&mut comp, 2, p.bpm);
+    p.inserts[1].fx = vec![comp];
+    p
+}
+
+/// Beats per minute of the 2026 trap demo ("OBSIDIAN 2093").
+pub const DEMO_BPM: f64 = 136.0;
+
+/// The demo project: 40 bars (160 beats) of dark trap in D# minor at 136 BPM, arranged and mixed
+/// in Synkopa itself (`demo_project.json`, see the module comment).
+///
+/// Every sample is a standard-library file (`lib:Standard/…`) and every instrument and effect
+/// is built in, so it opens and plays the same on every computer without a download: layered
+/// drums and an 808, two stretched loops, three synths, a Beat Bus whose Half-Speed, reverb and
+/// low-pass are automated across the arrangement, a ready vocal chain and a bar-synced Notebook.
+pub fn demo_project() -> Project {
+    let file = serde_json::from_str(include_str!("demo_project.json")).expect("demo_project.json is JSON");
+    // read like any project file, so one saved by an older version still opens — and what the
+    // demo() constructors hand out is this build's format (migrate is idempotent)
+    let mut p = Project::from_json(file).expect("demo_project.json is a valid project");
+    p.migrate();
+    p
+}

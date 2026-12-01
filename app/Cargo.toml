@@ -1,0 +1,64 @@
+[package]
+name = "wave-app"
+description = "Synkopa: the desktop app (Tauri shell around the engine)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "wave_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wave-app"
+path = "src/main.rs"
+
+[features]
+# Set by the Tauri CLI for production builds (serve ../ui/dist instead of the dev server).
+custom-protocol = ["tauri/custom-protocol"]
+# ASIO host on Windows. Needs LLVM/Clang; cpal fetches the Steinberg SDK (or CPAL_ASIO_DIR).
+asio = ["wave-audio-io/asio"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+wave-engine.workspace = true
+tauri-plugin-mcp-bridge = "0.13"
+wave-rmvpe.workspace = true
+wave-stems.workspace = true
+wave-chords.workspace = true
+wave-game.workspace = true
+hound.workspace = true
+wave-audio-io.workspace = true
+wave-session.workspace = true
+wave-midi-in.workspace = true
+wave-cli = { path = "../crates/cli" }
+wave-vst3 = { path = "../crates/vst3-host" }
+wave-lv2 = { path = "../crates/lv2-host" }
+wave-plugin-windows = { path = "../crates/plugin-windows" }
+wave-plugin-scan.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+log.workspace = true
+ureq.workspace = true
+sha2.workspace = true
+libc = "0.2"
+base64.workspace = true
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "2.5"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+# Plugin windows on Linux: GTK's glib loop runs them and the plugins' IRunLoop; the main
+# window's X11 id keeps them above it (the versions Tauri itself uses).
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "0.18"
+gtk = "0.18"
+gdkx11 = "0.18"

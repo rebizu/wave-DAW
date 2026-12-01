@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Program a beat, loop single rows, shape steps, draw notes in the Piano roll and load samples.">
+  <title>Write patterns · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html" aria-current="page">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Write patterns</h1>
+        <p class="lede">A <dfn>pattern</dfn> is a short loop of notes: a drum beat, a bass line, a chord part. This page shows how to click in a beat, give single rows their own loop length, draw melodies in the Piano roll and load your own samples. New to patterns? Read <a href="basics.html">How Synkopa works</a> first.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#patterns">Program a beat</a>
+        <a href="#rack-variation">Loop one row</a>
+        <a href="#step-graph">Shape single steps</a>
+        <a href="#piano-roll">Draw notes</a>
+        <a href="#clips">Use patterns in a song</a>
+        <a href="#audio">Find and load samples</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="patterns">Program a beat in the Channel Rack</h2>
+          <p>The <strong>Channel Rack</strong> is the fastest way to write drums. Each row is one sound (a <dfn>channel</dfn>), and each of its 16 buttons (<dfn>steps</dfn>) is one sixteenth note of a bar. A lit step plays the sound at that moment.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-rack-before.webp"><img src="images/compose-rack-before.webp" width="909" height="229" alt="Empty one-bar Channel Rack with Kick, Clap, Hat and Snare channels." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 25.5%; --y: 23.8%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 34.5%; --y: 37.6%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 29.9%; --y: 51.5%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Step 1 of the <strong>Kick</strong> row: the start of the bar.</li>
+                <li>Step 5 of the <strong>Clap</strong> row: beat 2.</li>
+                <li>Every other <strong>Hat</strong> step is an eighth note.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>Choose <strong>File → New project</strong>.<span class="result">The Channel Rack shows Kick, Clap, Hat and Snare. If it is hidden, press <kbd>F6</kbd>.</span></li>
+            <li>On the <strong>Kick</strong> row, click steps 1, 5, 9 and 13.</li>
+            <li>On the <strong>Clap</strong> row, click steps 5 and 13.</li>
+            <li>On the <strong>Hat</strong> row, click every odd step (1, 3, 5 … 15).</li>
+            <li>Make sure <strong>PAT</strong> is lit in the toolbar (press <kbd>L</kbd> to switch), then press <kbd>Space</kbd>.<span class="result">You hear a kick on every beat, a clap on beats 2 and 4, and hats in between.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-rack-after.webp"><img src="images/compose-rack-after.webp" width="909" height="229" alt="The same Channel Rack with four kicks, two claps and eight hi-hat hits." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 25.5%; --y: 23.8%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 34.5%; --y: 37.6%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 29.9%; --y: 51.5%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Kick starts the bar and marks each beat.</li>
+                <li>Clap lands on beats 2 and 4.</li>
+                <li>Hat fills the spaces between beats.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>Remove a step:</strong> right-click it. Drag across steps to light or clear several. <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes any edit.</li>
+            <li><strong>Hear one sound:</strong> <kbd>Ctrl</kbd>-click the channel's name.</li>
+            <li><strong>Turn channels off and on:</strong> the green light left of a channel is lit while it plays; click it to switch the channel off or on. Right-click it (or <kbd>Ctrl</kbd>-click) to <dfn>solo</dfn> the channel: every other light goes out. Right-click it again to bring them all back. To hear two channels, solo one and click the other's light.</li>
+            <li><strong>Add groove:</strong> drag <strong>SWING</strong> in the Rack's title bar. <dfn>Swing</dfn> delays every second sixteenth, so straight hats start to bounce.</li>
+          </ul>
+
+          <p>The line at the bottom of the Rack counts channels, notes and bars and repeats the basic clicks. To hide it (and the Piano roll's), turn off <strong>File → Settings… → Hints</strong>.</p>
+          <h3>Make the pattern longer, or start the next one</h3>
+          <p>A pattern is as long as its last note, rounded up to a whole bar. Next to the bar count in the Rack's title bar, <strong>+</strong> adds an empty bar at the end and <strong>−</strong> removes the last bar together with its notes.</p>
+          <p>For the next part of the song (a fill, a chorus beat), start a new pattern instead: press <kbd>F4</kbd>, or click <strong>New</strong> in the Browser's <strong>PATTERNS</strong> tab. The new pattern uses the same channels. Right-click a pattern in that tab to <strong>Rename…</strong>, <strong>Clone</strong> or delete it.</p>
+        </section>
+
+        <section>
+          <h2 id="rack-variation">Loop one row at its own length</h2>
+          <p>Sometimes one sound should repeat on a shorter cycle than the bar: a 3-step shaker against a 16-step kick gives a rolling, off-kilter groove. A <dfn>channel loop</dfn> repeats a row's first steps to fill the pattern, so you write the figure once.</p>
+          <ol>
+            <li>Right-click the <strong>Hat</strong> channel and choose <strong>Loop → 3 steps</strong>.<span class="result">Steps 1–3 stay editable. The repeats show as faint ghost steps, and a line in the channel's colour marks where the loop ends.</span></li>
+            <li>In those three steps, keep only step 1 lit (right-click step 3 if it is on).</li>
+            <li>Press <kbd>Space</kbd> in <strong>PAT</strong>.<span class="result">The hat lands every three steps and drifts against the kick, which still repeats every bar.</span></li>
+          </ol>
+          <p>Loop lengths go from 1 step to 1 bar, always shorter than the pattern. Setting a loop deletes that channel's notes past it, as one undo step.</p>
+          <ul>
+            <li><strong>Edit one repeat on its own:</strong> right-click the channel and choose <strong>Burn repeats into steps</strong>. Every repeat becomes a real step and the loop ends.</li>
+            <li><strong>Stop looping:</strong> choose <strong>Loop → Off</strong>. Only your original steps remain.</li>
+            <li><strong>− will not shorten the pattern:</strong> a channel loop would stick out of the shorter pattern, and the status line says so. Shorten the loop or burn its repeats first.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="step-graph">Make single steps softer, higher or later</h2>
+          <p>Identical hits sound mechanical. The <strong>graph editor</strong> under the Rack lets you change each step of the selected channel without opening the Piano roll.</p>
+          <ol>
+            <li>Click the <strong>Hat</strong> channel to select it, then press <kbd>G</kbd> (or the graph button in the Rack's title bar).<span class="result">A lane opens under the steps.</span></li>
+            <li>Pick <strong>Vel</strong> (<dfn>velocity</dfn>: how hard a note is hit) and drag every second hat bar down.</li>
+            <li>Play the pattern.<span class="result">The hats now pulse between loud and soft.</span></li>
+          </ol>
+          <table class="windows">
+            <thead><tr><th>Lane</th><th>What it changes</th><th>Try</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vel</strong></td><td>How hard each step hits</td><td>Softer offbeat hats</td></tr>
+              <tr><td><strong>Key</strong></td><td>The pitch of each step</td><td>An 808 that follows the chords</td></tr>
+              <tr><td><strong>Pan</strong></td><td>Left–right position of each step (sampler, Synth and Synkopa Instruments channels)</td><td>Hats that move across the speakers</td></tr>
+              <tr><td><strong>Shift</strong></td><td>Starts a step slightly late</td><td>Pushed hats, flams</td></tr>
+            </tbody>
+          </table>
+          <p><kbd>Alt</kbd>-click a step in the lane to put it back to its default.</p>
+
+          <h3 id="split-channels">Put each sound on its own Playlist track</h3>
+          <p>When you arrange, you may want the kick to drop out while the hats keep going. <strong>Split by channel</strong> turns one drum pattern into one pattern per sound.</p>
+          <ol>
+            <li>In the Browser's <strong>PATTERNS</strong> tab, right-click a pattern that plays at least two channels.</li>
+            <li>Choose <strong>Split by channel</strong>.<span class="result">The pattern is replaced by one pattern per channel. Every clip of it on the Playlist becomes one clip per channel, on the tracks below.</span></li>
+          </ol>
+          <p>Changed your mind? <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings the single pattern back.</p>
+        </section>
+
+        <section>
+          <h2 id="piano-roll">Draw melodies in the Piano roll</h2>
+          <p>Click the four-corner <strong>Fit whole pattern and notes</strong> icon at the right of the overview (or press <kbd>Shift</kbd>+<kbd>4</kbd>) to show the pattern in time and the current channel’s note range in pitch. The wider vertical scrollbar also supports dragging either end to zoom the keys.</p>
+          <p>Steps only say <em>when</em> a sound plays. For notes with pitch and length (bass lines, chords, melodies), use the <strong>Piano roll</strong>: keys run bottom to top, time runs left to right.</p>
+          <ol>
+            <li>In the Channel Rack, click <strong>+ Channel</strong> and choose an instrument, for example <strong>Empty synth</strong>. <a href="instruments.html">Play instruments</a> helps you pick one.</li>
+            <li>With the new channel selected, press <kbd>F7</kbd>.<span class="result">The Piano roll opens. Its top bar names the pattern and the channel you are writing for.</span></li>
+            <li>Set <strong>Snap</strong> to <strong>1/16</strong> and pick the <strong>Draw</strong> tool (<kbd>P</kbd>).</li>
+            <li>Click three times in bar 1, on different rows.<span class="result">Three notes appear.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-piano-before.webp"><img src="images/compose-piano-before.webp" width="820" height="430" alt="Piano roll before drawing a synth phrase." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 7.0%; --y: 53.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 18.8%; --y: 61.6%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 24.6%; --y: 70.2%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Put the first note on a row near the middle of the keyboard.</li>
+                <li>Place the next note farther right: it starts later.</li>
+                <li>A different row is a different pitch.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-piano-after.webp"><img src="images/compose-piano-after.webp" width="820" height="430" alt="The same Piano roll after drawing a three-note synth phrase." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 11.6%; --y: 53.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 28.9%; --y: 61.6%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 29.1%; --y: 70.2%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>This note begins the phrase. Its left edge is where it starts.</li>
+                <li>Drag a note's right edge to change its length.</li>
+                <li>Drag a note up or down to change its pitch.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure>
+            <video controls preload="none" poster="images/compose-piano-after.webp" width="820" height="430" playsinline aria-label="Drawing three notes in the Piano roll">
+              <source src="videos/compose-draw-notes.mp4" type="video/mp4">
+            </video>
+            <figcaption>Drawing the same three notes: left–right sets when a note starts, up–down sets its pitch.</figcaption>
+          </figure>
+
+          <h3>Edit what you drew</h3>
+          <table class="windows">
+            <thead><tr><th>To</th><th>Do this</th></tr></thead>
+            <tbody>
+              <tr><td>Move a note</td><td>Drag its body</td></tr>
+              <tr><td>Lengthen or shorten it</td><td>Drag its right edge</td></tr>
+              <tr><td>Delete it</td><td>Right-click it; right-drag deletes every note the stroke crosses</td></tr>
+              <tr><td>Select several</td><td>Switch to <strong>Select</strong> (<kbd>E</kbd>) and drag a box, or <kbd>Ctrl</kbd>-drag in any tool</td></tr>
+              <tr><td>Select all notes in the current channel</td><td><kbd>Ctrl</kbd> + <kbd>A</kbd> on Windows and Linux, <kbd>Cmd</kbd> + <kbd>A</kbd> on macOS</td></tr>
+              <tr><td>Repeat the selection to the right</td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td></tr>
+              <tr><td>Pull note starts onto the grid</td><td><kbd>Ctrl</kbd> + <kbd>Q</kbd> (<dfn>quantize</dfn>)</td></tr>
+              <tr><td>Make a note softer or louder</td><td>Drag its bar in the <strong>Vel</strong> lane under the notes</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><p>With nothing selected, <kbd>Ctrl</kbd> + <kbd>B</kbd>, <kbd>Ctrl</kbd> + <kbd>Q</kbd> and the arrow-key moves act on every note of the channel in this pattern. If quantize moved too much, undo, select only the notes to fix and try again.</p></div>
+          <h3 id="slide-notes">Glide between notes with slide notes</h3>
+          <p>A <dfn>slide note</dfn> makes no sound of its own: when it starts, the notes already playing on that channel glide to its key, and its length sets how long the glide takes (FL Studio's slide notes). Use it for 808 slides, bass glides and lead bends.</p>
+          <ol>
+            <li>Draw the note that should bend, for example a long 808 note.</li>
+            <li>Press <kbd>S</kbd> (or click the slide button in the roll's toolbar).<span class="result">The status line says that new notes are slide notes.</span></li>
+            <li>Draw a short note at the key to glide to, starting where the bend should begin.<span class="result">It is drawn with a small ramp triangle. Play the pattern: the long note bends to the new key.</span></li>
+            <li>Press <kbd>S</kbd> again to draw normal notes.</li>
+          </ol>
+          <p>To turn existing notes into slide notes (or back), double-click a note to open its properties and use <strong>Slide</strong>. Slide notes bend Synkopa's sampler, Synth and Synkopa Instruments; a VST3 instrument ignores them, as in FL Studio. For a synth that slides whenever notes overlap, see <a href="instruments.html#glide">808 and bass slides</a>.</p>
+          <p>The roll is empty but the pattern plays? You are looking at another channel: pick the right one in the channel selector at the top of the roll. Other channels' notes show as faint ghost notes. More tools (chords, arpeggios, strum, humanize) are in the roll's <strong>Tools</strong> menu.</p>
+        </section>
+
+        <section>
+          <h2 id="clips">Use patterns in a song</h2>
+          <p>A pattern does nothing for the song until you place it on the Playlist. Each placed copy is a <dfn>clip</dfn>, and every clip of a pattern plays the same notes: change the pattern once and all its clips follow. To change only one clip (say, a fill at the end of a section), right-click its name bar and choose <strong>Make unique</strong> first. <a href="arrangement.html#place-patterns">Arrange a song</a> walks through it.</p>
+          <p><strong>Double-click</strong> a pattern clip to open the pattern for editing: it opens the <strong>Channel Rack</strong>, where every channel of the pattern sits in its row. If you write melodies more than beats, turn on <strong>Settings → Editing → Piano roll on double-click</strong>: a clip whose pattern plays through a single channel then opens the <strong>Piano roll</strong> on that channel right away (like FL Studio's <em>Edit patterns in &gt; Piano roll</em>); clips on several channels — a drum pattern, for example — and empty patterns still open the Channel Rack.</p>
+        </section>
+
+        <section>
+          <h2 id="audio">Find and load samples</h2>
+          <p>Every drum hit is a <dfn>sample</dfn>: a short audio recording. Synkopa ships with a standard library, offers free kits to download, and can browse your own sample folders. All of it is in the Browser's <strong>LIBRARY</strong> tab (<kbd>Alt</kbd> + <kbd>F8</kbd> shows the Browser).</p>
+          <h3>Install a kit or add your own folder</h3>
+          <ol>
+            <li>In <strong>LIBRARY</strong>, click <strong>+</strong> (<strong>More sounds to download</strong>) at the bottom of the list.</li>
+            <li>Click <strong>Install</strong> on a kit.<span class="result">When it finishes, the kit appears in the list next to <strong>Standard library</strong>.</span></li>
+            <li>For your own samples, click <strong>Add</strong> under <strong>FOLDERS</strong> and choose the folder.</li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-library-install.webp"><img src="images/compose-library-install.webp" width="220" height="595" alt="Browser Library with downloadable kits expanded and an Install button visible." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 85.3%; --y: 55.0%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 84.0%; --y: 28.6%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Click <strong>Install</strong> on the kit you want.</li>
+                <li>Use <strong>Add</strong> to make a folder of your own samples browsable.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <h3>Preview and load a sample</h3>
+          <ol>
+            <li>Type part of a name in the library search, for example <code>hat</code>.</li>
+            <li>Clear the search to see <strong>Recent</strong> at the top of the Library: up to 30 samples you last added to a project, newest first. Click its header to collapse it. Previewing a sample alone does not add it to Recent.</li>
+            <li>To keep a sample at hand, right-click it and choose <strong>Add to favourites</strong>.<span class="result">It gets a star, and <strong>Favourites</strong> lists it at the top of the Library when the search is empty.</span> Right-click it again to remove it.</li>
+            <li>Click the double up-chevron beside the search field to clear the search and collapse all library sections, kits, folders and expanded groups. Click a section or group to open it again.</li>
+            <li>Click a result to hear it. <kbd>↑</kbd> and <kbd>↓</kbd> preview the next one, <kbd>Esc</kbd> stops.</li>
+            <li>Press <kbd>Enter</kbd>, or drag the sample onto the Channel Rack between two rows.<span class="result">A new sampler channel plays it.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-library-preview.webp"><img src="images/compose-library-preview.webp" width="220" height="595" alt="Browser Library filtered to hi-hat samples." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 49.5%; --y: 7.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 50.0%; --y: 21.7%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Search the standard library, installed kits and your folders at once.</li>
+                <li>Click a result to preview it. Press Enter to make a sampler channel.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>Swap a sound but keep the beat:</strong> drop the sample <em>onto</em> an existing Rack row. Its steps stay.</li>
+            <li><strong>Use a whole loop or take as audio:</strong> drag it onto a Playlist track instead. It becomes an audio clip you can trim against the song.</li>
+            <li><strong>Chop a loop into hits:</strong> see the <a href="instruments.html#slice-pattern">Sampler's Slice page</a>.</li>
+          </ul>
+          <p>A kit is missing while you search? Clear the search and check that it finished installing. A sample went missing after you moved a project? <a href="projects.html#relink">Relink the project audio</a>.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

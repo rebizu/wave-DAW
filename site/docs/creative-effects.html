@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When and how to use Delay, Reverb, Half-Speed, Warp, Chorus, Phaser, Saturator, Filter, Stereo, Pitch Correct, Voice and Denoiser, with quick starts and plain control explanations.">
+  <title>Creative &amp; repair effects · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+  <script defer src="plugin-audio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html" aria-current="page">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Creative and repair effects</h1>
+        <p class="lede">These effects add space, movement, color and character, change a voice, or clean up a noisy recording. Each section says when to reach for the effect, gets you to a useful sound in a few steps, then explains the controls.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <a href="#delay">Delay</a>
+          <a href="#reverb">Reverb</a>
+          <a href="#half-speed">Half-Speed</a>
+          <a href="#warp">Warp</a>
+          <a href="#bloom">Bloom</a>
+          <a href="#chorus">Chorus</a>
+          <a href="#phaser">Phaser</a>
+          <a href="#saturator">Saturator</a>
+          <a href="#filter">Filter</a>
+          <a href="#stereo">Stereo</a>
+          <a href="#pitch-correct">Pitch Correct</a>
+          <a href="#voice">Voice</a>
+          <a href="#denoiser">Denoiser</a>
+        </details>
+      </nav>
+
+      <article class="prose">
+        <p>Two terms come up again and again. <dfn>Dry</dfn> is the original sound, <dfn>wet</dfn> is the effect's output; a <strong>Mix</strong> knob blends the two. For space effects shared by several sounds, put the effect on its own insert and <a href="mix.html#sends">send to it</a>.</p>
+
+        <section>
+          <h2 id="delay" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#delay"></use></svg>Delay</h2>
+          <p><strong>Use it when</strong> a part needs echoes: repeats that follow the beat, a quick slapback on a vocal, or long dub feedback.</p>
+          <h3>Quick start: tempo echoes</h3>
+          <ol>
+            <li>Add <strong>Delay</strong> to a sound with gaps, such as a rimshot pattern or a vocal line.</li>
+            <li>Set <strong>Sync</strong> to <strong>Tempo</strong> and <strong>Time</strong> to ¾ beat (a dotted eighth note).</li>
+            <li>Set <strong>Feedback</strong> to 35% and <strong>Wet</strong> to 25%.<span class="result">You hear quieter repeats in time with the song, between and after the hits.</span></li>
+            <li>Set <strong>Model</strong> to <strong>Ping-pong</strong>.<span class="result">The repeats bounce between left and right.</span></li>
+          </ol>
+          <div class="plugin-audition" data-delay-audition hidden>
+            <p>Listen for quieter repeats between and after the hits in this mono echo example.</p>
+            <div class="controls">
+              <button type="button" data-dry>Play dry</button>
+              <button type="button" data-wet>Play with delay</button>
+              <button type="button" data-stop disabled>Stop</button>
+              <span role="status"></span>
+            </div>
+          </div>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Time</dt>
+            <dd>The gap between repeats, in beats (<strong>Tempo</strong>) or milliseconds (<strong>ms</strong>).</dd>
+            <dt>Feedback</dt>
+            <dd>How much of each echo is fed back into the next. Higher means more repeats that last longer; above 100% they build up on their own, held in check by the loop's drive.</dd>
+            <dt>Model</dt>
+            <dd><strong>Mono</strong>, <strong>Stereo</strong> or <strong>Ping-pong</strong> (alternating left and right).</dd>
+            <dt>Cutoff</dt>
+            <dd>Darkens each repeat a little more, like a tape echo. Lower it to keep echoes out of the way.</dd>
+            <dt>Wet, Dry</dt>
+            <dd>The level of the echoes and of the original, set separately.</dd>
+            <dt>Ducking</dt>
+            <dd>Turns the echoes down while the source plays and lets them come up in the gaps, so words stay clear.</dd>
+            <dt>Advanced</dt>
+            <dd>Loop filtering, drive, lo-fi, diffusion and modulation. <strong>Keep pitch</strong> crossfades when you change the time; <strong>Repitch</strong> bends the pitch like tape.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-delay.webp"><img src="images/plugin-delay.webp" width="950" height="650" alt="Delay with an echo timeline and feedback controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 29.9%; --y: 62.3%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Raise <strong>Feedback</strong> for a longer chain of repeats.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <details class="listen-check">
+            <summary>The repeats cover the next vocal line. What do you change?</summary>
+            <p>Too many repeats: lower <strong>Feedback</strong>. You like their length but need the words clear: raise <strong>Ducking</strong> so the echoes come back in the gaps. Too loud throughout: lower <strong>Wet</strong>.</p>
+          </details>
+        </section>
+
+        <section>
+          <h2 id="reverb" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#reverb"></use></svg>Reverb</h2>
+          <p><strong>Use it when</strong> a voice or instrument sounds dry and too close, and should sit in a room, hall or plate. Reverb adds the reflections a real space would, ending in a fading <dfn>tail</dfn>.</p>
+          <h3>Quick start: a vocal plate</h3>
+          <ol>
+            <li>Add <strong>Reverb</strong> to a dry lead vocal.</li>
+            <li>Set <strong>Space</strong> to <strong>Plate</strong>, <strong>Decay</strong> to about 1 s and <strong>Mix</strong> to 15%.</li>
+            <li>Play a phrase and listen to the end of it.<span class="result">A short, smooth tail follows the last word.</span></li>
+            <li>Compare <strong>Pre-delay</strong> at 0 and 25 ms.<span class="result">With 25 ms, the start of each word stays distinct before the reverb comes in.</span></li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Space</dt>
+            <dd><strong>Plate</strong> is smooth and bright, <strong>Room</strong> has audible reflections, <strong>Hall</strong> is large and diffuse, <strong>Ambience</strong> is short and subtle.</dd>
+            <dt>Decay</dt>
+            <dd>How long the tail rings.</dd>
+            <dt>Pre-delay</dt>
+            <dd>A short gap between the dry sound and the start of the reverb.</dd>
+            <dt>Tone</dt>
+            <dd>How long the highs ring: darker or brighter.</dd>
+            <dt>Mix</dt>
+            <dd>How much reverb you hear. On a shared reverb insert, set it to 100%.</dd>
+            <dt>Advanced</dt>
+            <dd><strong>Low cut</strong> and <strong>High cut</strong> trim what goes into the reverb (cutting lows keeps it from getting muddy). <strong>Bass decay</strong> changes how long the lows ring. <strong>Ducking</strong> lowers the reverb while the source sound plays.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-reverb.webp"><img src="images/plugin-reverb.webp" width="875" height="595" alt="Reverb with a frequency-dependent decay plot and space controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 35.6%; --y: 82.8%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 46.6%; --y: 85.7%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Decay</strong> sets how long the reverb rings.</li>
+                <li><strong>Pre-delay</strong> leaves space between the dry attack and the reverb.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="half-speed" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#half"></use></svg>Half-Speed</h2>
+          <p><strong>Use it when</strong> you want a half-time drop: the loop slows down and falls an octave, but restarts on the grid so it stays in time with the song. It works while the song plays, in PAT and SONG mode.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Half-Speed</strong> to a pluck arpeggio or a drum loop.</li>
+            <li>Choose <strong>2× octave</strong> and set <strong>Loop</strong> to one bar.<span class="result">The part plays at half speed, an octave lower, and restarts on every downbeat.</span></li>
+            <li>Choose a shorter Loop to restart more often.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Speed</dt>
+            <dd>How much it slows down: <strong>1.5× fifth</strong>, <strong>2× octave</strong> or <strong>4× two oct.</strong></dd>
+            <dt>Loop</dt>
+            <dd>How long each slowed window lasts before it restarts.</dd>
+            <dt>Smooth</dt>
+            <dd>Left keeps hard attacks on the grid; right crossfades and swells into each new window.</dd>
+            <dt>Band low, Band high</dt>
+            <dd>Which frequencies are slowed. Everything outside passes at normal speed. <strong>Band solo</strong> lets you hear just the slowed range; <strong>Full</strong> returns to the normal output.</dd>
+            <dt>Mix</dt>
+            <dd>Blends the slowed sound with the original.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-half-speed.webp"><img src="images/plugin-half-speed.webp" width="950" height="695" alt="Half-Speed with a beat grid, loop settings and frequency band controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 14.3%; --y: 64.9%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 50.4%; --y: 61.9%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>2× octave</strong>: half speed, one octave lower.</li>
+                <li>Move <strong>Smooth</strong> right to crossfade into the next window.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <details class="listen-check">
+            <summary>How do you keep the sub bass at normal speed?</summary>
+            <p>Raise <strong>Band low</strong> above the sub. Turn on <strong>Band solo</strong> to check that the sub has dropped out of what you hear, then switch back to <strong>Full</strong>. The sub now plays at its original speed.</p>
+          </details>
+        </section>
+
+        <section>
+          <h2 id="warp" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#warp"></use></svg>Warp</h2>
+          <p><strong>Use it when</strong> you want stutters, rolls, tape stops, reverses or rhythmic gating, drawn bar by bar (similar to Gross Beat). Warp has two maps per bar. The <strong>Time</strong> map decides which moment of the recent audio plays: the top of the graph is now, the bottom is eight beats back, and the slope sets the speed. The <strong>Volume</strong> map turns the level up and down for gates and swells.</p>
+          <h3>Quick start: a stutter</h3>
+          <ol>
+            <li>Add <strong>Warp</strong> to a drum loop and play from a downbeat.</li>
+            <li>In <strong>Time</strong>, click slot 5, <strong>Stutter — beat 1 ×4</strong>.<span class="result">The first beat repeats four times while the song carries on.</span></li>
+            <li>Lower <strong>Time mix</strong> to blend the original rhythm back in.</li>
+            <li>Switch to <strong>Volume</strong> to pick or draw a gain pattern, with its own <strong>Volume mix</strong>.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Slots</dt>
+            <dd>Sixteen maps for each of Time and Volume. Click one to play and edit it; right-click it for its <strong>Library</strong> of ready-made maps.</dd>
+            <dt>Edit a map</dt>
+            <dd>Click to add a point and drag it; double-click a point to delete it; right-click for shape and speed.</dd>
+            <dt>Trigger sync</dt>
+            <dd>Waits for the next grid step before switching slots, so changes land in time.</dd>
+            <dt>Position</dt>
+            <dd><strong>Song</strong> follows the bar; <strong>Trigger</strong> starts the map when you switch slots.</dd>
+            <dt>One-shot</dt>
+            <dd>Returns to slot 1 after one bar.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-warp.webp"><img src="images/plugin-warp.webp" width="1025" height="706" alt="Warp with the Time map and its slot strip." loading="lazy"></a>
+              <span class="shot-pin" data-pin-side="below" style="--x: 40.7%; --y: 8.7%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 54%; --y: 83%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Time slot 5</strong> repeats the first beat four times.</li>
+                <li>Lower <strong>Time mix</strong> to blend in some of the original rhythm.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="bloom" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#bloom"></use></svg>Bloom</h2>
+          <p><strong>Use it when</strong> you recorded a few chords and want something new out of them: a pad, a drone, bells, a shimmering cloud or a rhythmic pattern. Bloom has three stages. <strong>Grains</strong> replays tiny pieces of the last 4 seconds, shifted, reversed and scattered. <strong>Resonate</strong> is a bank of tuned strings that ring along with what you play. <strong>Shimmer</strong> is a reverb whose echoes climb in pitch. Every preset is a different mix of the three.</p>
+          <h3>Quick start: a pad from a guitar</h3>
+          <ol>
+            <li>Set the song's key in the piano roll (<strong>Key</strong>), so Resonate rings on the right notes.</li>
+            <li>Add <strong>Bloom</strong> to a recorded chord part and play it.<span class="result">The first preset, <strong>Velvet cloud</strong>, turns the chords into a soft, moving pad.</span></li>
+            <li>Step through the presets with the arrows next to the preset name. Try <strong>Bells</strong>, <strong>Reverse halo</strong> and <strong>Scale arpeggio</strong>.</li>
+            <li>Drag the dot on the <strong>Motion · Density</strong> pad up and right for a busier, livelier sound; double-click it to go back to the preset.</li>
+            <li>Lower the window's <strong>Mix</strong> to hear some of the original chords under the effect.</li>
+          </ol>
+          <h3>The picture</h3>
+          <p>On the left, the grain cloud: time runs from 4 seconds ago (left) to now (right), pitch from low to high. Dots are grains playing; purple ones play backwards. Drag the bright vertical line to set how far back grains may start (<strong>Spray</strong>) and the horizontal line to set their pitch. On the right, the strings Resonate is tuned to, over a keyboard, each lit by how hard it rings, and below them the Shimmer's echoes: spaced by its time, fading by its feedback, climbing by its interval.</p>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Macros</dt>
+            <dd>The pad moves <strong>Motion</strong> (sideways: how much grains wander, reverse and pan) and <strong>Density</strong> (up and down: more grains, longer ringing, more feedback). The two ribbons beside it are <strong>Pitch</strong> (more harmonies and brightness) and <strong>Space</strong> (more, longer and wider shimmer). The centre is the preset as it was designed. With the pad focused, the arrow keys step Motion (left and right) and Density (up and down); right-click it to automate either. With automation recording on, a pad drag records both.</dd>
+            <dt>Stages</dt>
+            <dd>Click a stage's name to switch it off or back on; the bar beside it sets how much of it you hear. The knob is the stage's main control (Size, Decay, Feedback). The other values are fields: drag up or down (hold <strong>Shift</strong> for fine steps), use the wheel or the arrow keys, double-click for the default, right-click to automate. Chips pick modes from a list.</dd>
+            <dt>Grains</dt>
+            <dd><strong>Size</strong> of each grain, <strong>Rate</strong> per second or a <strong>Sync</strong> note value, <strong>Spray</strong> (how far back they start), <strong>Jumps</strong> (how often a grain jumps in pitch, by octaves, octaves and fifths, a small detune, freely or by steps of the scale), <strong>Reverse</strong>, <strong>Feedback</strong>, <strong>Pan spread</strong> (how far left and right grains are placed). <strong>Hold</strong> stops recording, so the grains keep playing the last 4 seconds while you play something else.</dd>
+            <dt>Resonate</dt>
+            <dd>Tuned to the song's key and scale (<strong>Song</strong>) or to one you choose; the card shows what it rings on. A string only rings when the input has that note in it, so it follows the chord you play. <strong>Fifths</strong>, <strong>Triad</strong> or the whole <strong>Scale</strong> picks the notes; <strong>Decay</strong>, <strong>Bright</strong> and <strong>Inharm.</strong> (from string to bell to metal bar) shape the ring.</dd>
+            <dt>Shimmer</dt>
+            <dd>The interval each echo climbs (<strong>+12</strong>, <strong>+7</strong>, <strong>−12</strong>, <strong>+24</strong>, both octaves, a detune, or reversed), <strong>Shift</strong> (how much of each echo is shifted), <strong>Time</strong> or a <strong>Sync</strong> note value, <strong>Feedback</strong>, <strong>Diffusion</strong> (low: distinct echoes, high: a wash) and <strong>Damping</strong>.</dd>
+            <dt>Pulse</dt>
+            <dd>A movement in time with the song. Pick a note value to start it, then what it moves: the <strong>Filter</strong>, the level (<strong>Pump</strong>), when <strong>Grains</strong> may start, or their <strong>Pitch</strong> in steps of the scale (a melody over your chords). The small picture shows the shape.</dd>
+            <dt>Colour and Output</dt>
+            <dd>A resonant <strong>Filter</strong> and <strong>Drive</strong> on the effect, <strong>Low cut</strong> and <strong>High cut</strong>, and <strong>Duck</strong>, which turns the effect down while you play and lets it bloom in the gaps. The last chip sets the order of Grains and Resonate.</dd>
+          </dl>
+          <p>Bloom keeps its own output close to the level of what goes in, so switching presets does not jump in loudness. Limits: Resonate follows the song's key, not the chord at each moment; in a song with no key it is tuned to C (the Scale voicing then rings all 12 notes). Bloom adds no latency.</p>
+          <figure class="plugin-shot">
+            <a class="shot" href="images/plugin-bloom.webp"><img src="images/plugin-bloom.webp" width="1120" height="564" alt="Bloom: the grain cloud, the Resonate strings and the Shimmer echoes above the macro pad, the three stage columns and the Pulse, Colour and Output strip." loading="lazy"></a>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="chorus" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#chorus"></use></svg>Chorus</h2>
+          <p><strong>Use it when</strong> a guitar, synth or vocal sounds thin and should be thicker and wider, or should wobble in pitch. Chorus layers slightly detuned, moving copies of the sound, like several players at once.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Chorus</strong> to a clean guitar or synth chord.</li>
+            <li>In <strong>Chorus</strong> mode, set <strong>Rate</strong> to 0.6 Hz, <strong>Depth</strong> to 40% and <strong>Mix</strong> to 50%.</li>
+            <li>Compare with and without it.<span class="result">The chord sounds wider and shimmers as it rings.</span></li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Mode</dt>
+            <dd><strong>Chorus</strong> (two voices per side), <strong>Ensemble</strong> (three, denser), <strong>Vibrato</strong> (one voice, pitch wobble only; turn Mix up to hear it clearly).</dd>
+            <dt>Rate</dt>
+            <dd>How fast the copies move, in Hz or locked to the tempo.</dd>
+            <dt>Depth</dt>
+            <dd>How far they move. More depth is more obvious detuning.</dd>
+            <dt>Safe bass</dt>
+            <dd>Keeps the low end out of the moving copies, so the bass stays solid.</dd>
+            <dt>Tone</dt>
+            <dd>Softens the highs of the copies.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-chorus.webp"><img src="images/plugin-chorus.webp" width="875" height="594" alt="Chorus with a display of the moving delay voices." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 60.4%; --y: 55.6%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>More <strong>Depth</strong> moves the voices further in pitch.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="phaser" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#phaser"></use></svg>Phaser</h2>
+          <p><strong>Use it when</strong> a pad, electric piano or guitar sits still and needs slow, sweeping movement, from a gentle swirl to a jet sound. A phaser sweeps a set of dips up and down the frequency range, which gives a hollow, moving quality.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Phaser</strong> to a held chord.</li>
+            <li>Set <strong>Stages</strong> to 4, <strong>Rate</strong> to about 0.4 Hz and <strong>Mix</strong> to 50%.</li>
+            <li>Raise <strong>Depth</strong>.<span class="result">The sweep through the chord gets wider.</span></li>
+            <li>For a stronger effect, try 8 stages and raise <strong>Feedback</strong>.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Stages</dt>
+            <dd>More stages give more dips and a more complex sweep.</dd>
+            <dt>Center</dt>
+            <dd>Where in the frequency range the sweep happens, low or high.</dd>
+            <dt>Depth, Rate</dt>
+            <dd>How wide and how fast the sweep moves. Rate can lock to the tempo.</dd>
+            <dt>Feedback</dt>
+            <dd>From hollow (left) to resonant (right).</dd>
+            <dt>Stereo</dt>
+            <dd>Offsets the sweep between left and right for a wider sound.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-phaser.webp"><img src="images/plugin-phaser.webp" width="875" height="656" alt="Phaser with the frequency-response dips visible." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 30.6%; --y: 59.8%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Move <strong>Center</strong> to shift the sweep toward the lows or the highs.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="saturator" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#sat"></use></svg>Saturator</h2>
+          <p><strong>Use it when</strong> a sound is too clean, thin or gets lost on small speakers, and needs warmth, harmonics or grit. Saturation is gentle distortion: driving the sound harder adds overtones and rounds off its peaks.</p>
+          <h3>Quick start: a bass that cuts through</h3>
+          <ol>
+            <li>Add <strong>Saturator</strong> to a clean bass and choose the <strong>Tape</strong> style.</li>
+            <li>Raise <strong>Drive</strong> from 20% toward 60%.<span class="result">The notes become audible above the sub, even on small speakers.</span></li>
+            <li>With <strong>Auto</strong> on, the output level is kept close to the input, so you can compare fairly. Fine-tune it with <strong>Output</strong>.</li>
+            <li>If the attack gets lost, lower <strong>Mix</strong> to blend in the original.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Style</dt>
+            <dd>The character: <strong>Tape</strong>, <strong>Console</strong>, <strong>Transformer</strong>, <strong>Triode</strong> or <strong>Pentode</strong>.</dd>
+            <dt>Drive</dt>
+            <dd>How hard the sound is pushed. <strong>Punish +20</strong> adds 20 dB more for heavy distortion.</dd>
+            <dt>Low cut, High cut, Tone</dt>
+            <dd><strong>Low cut</strong> trims bass before it is distorted; <strong>High cut</strong> and <strong>Tone</strong> soften or brighten the result.</dd>
+            <dt>Quality (Advanced)</dt>
+            <dd><strong>4× HQ</strong> reduces harsh digital artifacts at high drive, at more processing cost.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-saturator.webp"><img src="images/plugin-saturator.webp" width="725" height="824" alt="Saturator with a transfer curve, drive and output controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 61.6%; --y: 50.7%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Raise <strong>Drive</strong> until you hear harmonics above the original note.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="filter" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#filter"></use></svg>Filter</h2>
+          <p><strong>Use it when</strong> you want a sound to move: a build-up that opens up, a muffled intro, a wah, rhythmic pumping or a DJ-style transition. For a fixed tone fix, use the <a href="dynamics.html#parametric-eq">Parametric EQ</a> instead.</p>
+          <h3>Quick start: a sweep</h3>
+          <ol>
+            <li>Add <strong>Filter</strong> to a bright synth or a drum break.</li>
+            <li>Set <strong>Type</strong> to <strong>LP</strong> and turn <strong>Cutoff</strong> down from fully open.<span class="result">The highs fade away and the sound gets muffled.</span></li>
+            <li>Add a little <strong>Resonance</strong>.<span class="result">A peak appears at the cutoff, making the sweep more audible.</span></li>
+            <li>To make the sweep repeat, raise <strong>LFO depth</strong>. To automate it across a build-up, right-click <strong>Cutoff</strong> (see <a href="automation.html">Automate controls</a>).</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Type</dt>
+            <dd><strong>LP</strong> (low-pass) removes highs, <strong>HP</strong> (high-pass) removes lows, <strong>BP</strong> keeps one band, <strong>Notch</strong> removes one band, <strong>Ladder</strong> is a resonant low-pass with a driven character. <strong>DJ</strong> gives one <strong>Position</strong> knob: left is low-pass, center is neutral, right is high-pass.</dd>
+            <dt>Cutoff</dt>
+            <dd>The frequency where the filter starts cutting.</dd>
+            <dt>Resonance</dt>
+            <dd>A boost right at the cutoff.</dd>
+            <dt>LFO</dt>
+            <dd>An automatic, repeating sweep. <strong>Rate</strong> (in Hz or locked to the tempo) and <strong>Shape</strong> set its cycle, <strong>LFO depth</strong> how far the cutoff travels.</dd>
+            <dt>Envelope</dt>
+            <dd>With a positive <strong>Env depth</strong>, louder hits open the filter. <strong>Env attack</strong> and <strong>Env release</strong> set how quickly it reacts. Choose a <strong>Sidechain</strong> source to let another insert drive it.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-filter.webp"><img src="images/plugin-filter.webp" width="950" height="874" alt="Filter with its frequency response and modulation controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 35.5%; --y: 44.9%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Lower <strong>Cutoff</strong> in LP mode to take the edge off the highs.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <details class="listen-check">
+            <summary>A hi-hat sweep repeats at the wrong speed. Which control fixes it?</summary>
+            <p>Set the LFO <strong>Rate</strong> to <strong>Tempo</strong> and choose a slower note value. <strong>LFO depth</strong> only changes how far the cutoff travels each cycle.</p>
+          </details>
+        </section>
+
+        <section>
+          <h2 id="stereo" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#stereo"></use></svg>Stereo</h2>
+          <p><strong>Use it when</strong> a sound is too narrow or too wide, when the low end should stay in the center, or to check how a sound holds up in mono (on a phone speaker, for example).</p>
+          <h3>Quick start: widen a mono guitar</h3>
+          <ol>
+            <li>Add <strong>Stereo</strong> to a mono guitar take.</li>
+            <li>Raise <strong>Spread</strong>.<span class="result">The guitar spreads out from the center.</span></li>
+            <li>To check it in mono, set <strong>Spread</strong> back to 0% and then <strong>Width</strong> to 0%.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Width</dt>
+            <dd>0% is mono, 100% the original width, higher exaggerates the sides.</dd>
+            <dt>Spread</dt>
+            <dd>Creates width from a mono sound. That added width disappears when the song is played in mono.</dd>
+            <dt>Low end</dt>
+            <dd>Choose <strong>Mono</strong> and set <strong>Mono below</strong> to keep the bass centered while the rest stays wide.</dd>
+            <dt>Gain, Pan</dt>
+            <dd>Level and left/right balance.</dd>
+            <dt>Advanced</dt>
+            <dd>Flip the polarity of either side, or swap left and right.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-stereo.webp"><img src="images/plugin-stereo.webp" width="825" height="553" alt="Stereo with scope traces for the input and output." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 21.8%; --y: 84.6%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Raise <strong>Spread</strong> to widen a mono track.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="pitch-correct" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#tune"></use></svg>Pitch Correct</h2>
+          <p><strong>Use it when</strong> a sung melody is out of tune, or you want the hard, stepped "auto-tune" effect. It follows a single voice as it plays and pulls each note to the nearest note of your key and scale.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Pitch Correct</strong> to a dry solo vocal.</li>
+            <li>Set <strong>Key</strong> and <strong>Scale</strong> to the song's key, or click <strong>Detect key…</strong> to analyze the backing.</li>
+            <li>Loop a phrase with its chords and set <strong>Retune</strong> to about 40 ms.<span class="result">Notes glide gently onto pitch and still sound natural.</span></li>
+            <li>For the robotic effect, set <strong>Retune</strong> to 0 ms.<span class="result">The voice jumps in steps from note to note.</span></li>
+          </ol>
+          <p>If a note pulls to the wrong place, check the key and scale. If one phrase keeps going wrong, right-click the audio clip and choose <strong>Edit pitch…</strong> to fix that note by hand.</p>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Retune</dt>
+            <dd>How fast notes are pulled to pitch. 0 ms is the robot effect, longer is more natural.</dd>
+            <dt>Humanize</dt>
+            <dd>Eases the correction on held notes.</dd>
+            <dt>Flex</dt>
+            <dd>Leaves notes alone when they are already close to the target.</dd>
+            <dt>Vibrato</dt>
+            <dd>Keeps more of the singer's natural wobble.</dd>
+            <dt>Transpose, Formant</dt>
+            <dd>Shift the melody, and change the character of the voice (deeper or brighter).</dd>
+            <dt>Voice</dt>
+            <dd>Narrows the pitch range it listens for (male, female, soprano…), which helps with hard-to-track voices.</dd>
+          </dl>
+          <p>Backing vocals or chords: put each voice on its own track and correct it separately. Pitch Correct follows one voice at a time.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-pitch.webp"><img src="images/plugin-pitch.webp" width="1000" height="734" alt="Pitch Correct with detected and target notes above its tuning controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 7.8%; --y: 83.3%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Lower <strong>Retune</strong> for a quicker pull to the target note.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <details class="listen-check">
+            <summary>The verse sounds steady, but long notes have lost their vibrato.</summary>
+            <p>Raise <strong>Vibrato</strong> and compare the last word of a phrase before you touch <strong>Retune</strong>. The center of the held note stays in tune while more of the singer's movement survives.</p>
+          </details>
+        </section>
+
+        <section>
+          <h2 id="voice" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#voice"></use></svg>Voice</h2>
+          <p><strong>Use it when</strong> you want to change a voice itself: higher or lower, deeper or brighter in character, or robotic. Pitch is the note; <dfn>formant</dfn> is the color of the vowels, which makes a voice sound bigger or smaller.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Voice</strong> to a dry solo vocal and loop a phrase. Leave <strong>Mode</strong> on <strong>Transpose</strong>.</li>
+            <li>With <strong>Pitch</strong> at 0, move <strong>Formant</strong> between −3 and +3.<span class="result">The voice sounds deeper or brighter while the melody stays the same.</span></li>
+            <li>Raise <strong>Pitch</strong> and turn <strong>Link</strong> on.<span class="result">The formant follows the pitch shift.</span></li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Mode</dt>
+            <dd><strong>Transpose</strong> shifts the melody by <strong>Pitch</strong>. <strong>Quantize</strong> snaps it to the nearest semitone first. <strong>Robot</strong> holds the voice on one fixed note.</dd>
+            <dt>Pitch, Formant</dt>
+            <dd>Drag the point in the pad, or turn the knobs. Double-click the pad, or <kbd>Alt</kbd>-click a knob, to reset to zero.</dd>
+            <dt>Drive, Output</dt>
+            <dd>Adds saturation after the shift; sets the level for a fair comparison.</dd>
+          </dl>
+          <p>A chord or stacked vocal makes the pitch jump: Voice needs a single clean voice.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-voice.webp"><img src="images/plugin-voice.webp" width="875" height="553" alt="Voice with a two-axis pitch and formant pad and matching knobs." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 49.8%; --y: 77.8%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Move <strong>Formant</strong> to change the vowel color at the same pitch.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="denoiser" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#denoise"></use></svg>Denoiser</h2>
+          <p><strong>Use it when</strong> a recording has steady background noise under it: hiss, hum, a fan or room sound. Denoiser learns what the noise sounds like and turns down whatever matches it. For noise only in the gaps between phrases, a <a href="dynamics.html#gate">Gate</a> is simpler.</p>
+          <h3>Quick start</h3>
+          <ol>
+            <li>Add <strong>Denoiser</strong> to the vocal. Ideally the take starts with a second of room sound alone.</li>
+            <li>Leave <strong>Profile</strong> on <strong>Adaptive</strong> and set <strong>Reduction</strong> to about 6 dB.</li>
+            <li>Set <strong>Listen</strong> to <strong>Noise</strong>.<span class="result">You hear only what is being removed.</span></li>
+            <li>If you can hear words or consonants in it, lower <strong>Sensitivity</strong> or <strong>Reduction</strong>.</li>
+            <li>Set <strong>Listen</strong> back to <strong>Off</strong> and compare with and without the effect, both in the gaps and during the words.</li>
+          </ol>
+          <h3>Controls</h3>
+          <dl class="terms">
+            <dt>Reduction</dt>
+            <dd>How far the noise is turned down. Use the lightest setting that helps.</dd>
+            <dt>Sensitivity</dt>
+            <dd>How much of the sound counts as noise. Too high and it starts eating the voice.</dd>
+            <dt>Smoothing</dt>
+            <dd>Raise it if the remaining noise sounds watery or sparkly.</dd>
+            <dt>Profile</dt>
+            <dd><strong>Adaptive</strong> keeps learning the noise as the take plays; <strong>Hold</strong> freezes what it has learned. Use Adaptive if the noise changes during the take.</dd>
+          </dl>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-denoiser.webp"><img src="images/plugin-denoiser.webp" width="800" height="521" alt="Denoiser with its frequency display, profile and audition controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 51.7%; --y: 92.8%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Noise</strong> plays only what is removed: it should contain no words.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

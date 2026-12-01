@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect a MIDI keyboard or use the computer keyboard, record notes into patterns, and import and export .mid files.">
+  <title>Set up and record MIDI · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html" aria-current="page">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Set up and record MIDI</h1>
+        <p class="lede">Play instruments from a MIDI keyboard or pad controller (or your computer keyboard), record what you play as editable notes, and move note data in and out of Synkopa as <code>.mid</code> files. <dfn>MIDI</dfn> is note data, not sound: which keys were played, when, and how hard.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#keyboard">Connect a controller</a>
+        <a href="#midi-learn">Link a hardware knob</a>
+        <a href="#record-notes">Record notes</a>
+        <a href="#import-midi">Import a MIDI file</a>
+        <a href="#export-midi">Export MIDI</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="keyboard">Connect a MIDI keyboard or pad controller</h2>
+          <p>Playing parts in by hand is faster and more musical than clicking every note. Tell Synkopa which device to listen to and which channel it should play.</p>
+          <ol>
+            <li>Plug in the controller and choose <strong>File → Settings… → MIDI</strong>.</li>
+            <li>In <strong>Device</strong>, pick your controller. Plugged it in after opening Settings? Click <strong>Refresh</strong>.</li>
+            <li>Leave <strong>Plays on</strong> at <strong>Selected channel (Channel Rack / piano roll)</strong>. The keyboard then plays whichever channel you select. Pick one instrument instead if the keyboard should always play that sound.</li>
+            <li>Leave <strong>Velocity</strong> at <strong>From keyboard</strong> so soft and hard playing sound different. Choose <strong>Fixed</strong> and a value from 1 to 127 if every note should be equally loud.</li>
+            <li>Select a melodic channel in the Channel Rack and play a key.<span class="result">Settings shows the last note it received, and you hear the instrument.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-midi-settings.webp"><img src="images/compose-midi-settings.webp" width="920" height="680" alt="Settings MIDI tab with the device, target and velocity controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 71.3%; --y: 20.7%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 73.4%; --y: 26.8%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 73.4%; --y: 34.0%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Your MIDI device. (The one shown here is the browser demo's controller.)</li>
+                <li><strong>Plays on</strong>: follow the selected channel, or always one instrument.</li>
+                <li><strong>From keyboard</strong> keeps the dynamics you play.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <h3>If it doesn't work</h3>
+          <ul>
+            <li><strong>No device listed:</strong> reconnect it, click <strong>Refresh</strong>, and check that your operating system sees the device.</li>
+            <li><strong>Notes arrive but nothing sounds:</strong> check <strong>Plays on</strong>, that the channel is not muted, and that the master meter moves.</li>
+          </ul>
+          <h3 id="typing-piano">No controller? Use the computer keyboard</h3>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>T</kbd> or click <strong>Typing piano</strong> in the toolbar. The bottom letter row plays from C4 (<kbd>Z</kbd> = C4, <kbd>S</kbd> = C♯4, <kbd>X</kbd> = D4…) and the top row an octave higher, starting at <kbd>Q</kbd>. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> change the octave. While it is on, those letters play notes instead of running their shortcuts, so turn it off when you are done. It stays on or off the way you left it the next time you start Synkopa.</p>
+        </section>
+
+        <section>
+          <h2 id="midi-learn">Link a hardware knob to any parameter</h2>
+          <p>MIDI learn (FL Studio's <em>Link to controller</em>) binds a knob or slider on your
+          controller to a mixer fader, an effect knob or a plugin parameter, so you can ride it
+          while the song plays. The binding is saved with the project.</p>
+          <ol>
+            <li>Right-click the parameter — a mixer fader, a knob in an effect window, a row in a
+            plugin's parameter list.</li>
+            <li>Pick <strong>Learn MIDI CC…</strong>.</li>
+            <li>Move the knob or slider on your controller. A banner names the parameter while
+            Synkopa waits; <kbd>Esc</kbd> or <strong>Cancel</strong> backs out.</li>
+          </ol>
+          <p><span class="result">A toast confirms the link ("Drums volume ← CC 7"), and the parameter's
+          menu now shows <strong>MIDI: CC 7</strong> with <strong>Remove MIDI link</strong>.</span></p>
+          <h3>How it behaves</h3>
+          <ul>
+            <li><strong>No jumps.</strong> The knob takes over only after its own position crosses
+            the parameter's value (FL's pickup), then glides smoothly. Linking never snaps the mix.</li>
+            <li><strong>One knob, one parameter.</strong> Learning onto a bound knob moves the
+            binding; removing is in the same menu. The mod wheel, the damper pedal and the
+            all-notes and all-sound-off messages keep their fixed keyboard meanings and cannot be learned.</li>
+            <li><strong>Saved with the project.</strong> Reopen the song and the links are back.</li>
+            <li><strong>While an automation clip drives the parameter</strong>, the envelope wins —
+            stop or remove the clip to hand the parameter to your controller.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="record-notes">Record a performance as editable notes</h2>
+          <p>Recording notes captures what you play into a pattern, so you can fix single notes later in the Piano roll. First tell the Record button to capture notes only.</p>
+          <ol>
+            <li>Right-click the red <strong>Record</strong> button in the toolbar.</li>
+            <li>Tick <strong>Notes</strong>, and untick <strong>Audio</strong> and <strong>Automation</strong>.</li>
+            <li>Leave <strong>Quantize notes</strong> off for now. (<dfn>Quantize</dfn> moves notes onto the grid; you can do it later, only where needed.)</li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-midi-record.webp"><img src="images/compose-midi-record.webp" width="470" height="268" alt="Transport with its Record menu open in notes-only mode." loading="lazy"></a>
+              <span class="shot-pin" data-pin-side="below" style="--x: 43.1%; --y: 6.3%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 53.5%; --y: 30.2%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 58.8%; --y: 61.9%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Right-click <strong>Record</strong> to choose what it records.</li>
+                <li><strong>Notes</strong> records what you play on a MIDI or computer keyboard.</li>
+                <li><strong>Quantize notes</strong> snaps notes to the grid as they are recorded. Leave it off to keep your timing.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <h3>Add to a loop (PAT)</h3>
+          <p>Use this to build up a pattern layer by layer while it loops.</p>
+          <ol>
+            <li>Select the instrument channel and the pattern you want to record into.</li>
+            <li>Switch the toolbar to <strong>PAT</strong>. Turn on the metronome if you want a click.</li>
+            <li>Click <strong>Record</strong> (or press <kbd>R</kbd>), then press <kbd>Space</kbd> and play.</li>
+            <li>Press <kbd>Space</kbd> to stop.</li>
+            <li>Press <kbd>F7</kbd>.<span class="result">Your notes are in the current pattern, on the channel you played.</span></li>
+          </ol>
+          <h3>Record against the song (SONG)</h3>
+          <p>Use this to play a part over the whole arrangement. The notes land in a new pattern on the Playlist.</p>
+          <ol>
+            <li>Switch the toolbar to <strong>SONG</strong> and click the Playlist ruler where the take should start.</li>
+            <li>Optional: right-click a track header and choose <strong>Record into this track</strong> to choose where the clip goes.</li>
+            <li>Optional: turn on <strong>1 BAR</strong> for a one-bar count-in.</li>
+            <li>Click <strong>Record</strong>, press <kbd>Space</kbd>, play, and press <kbd>Space</kbd> to stop.<span class="result">A new pattern clip appears on the Playlist. Double-click it to see the notes.</span></li>
+          </ol>
+          <h3>If nothing was recorded</h3>
+          <ul>
+            <li>Check that <strong>Record</strong> was lit and <strong>Notes</strong> was ticked.</li>
+            <li>With a count-in, play only after the count bar.</li>
+            <li>In PAT, look in the current pattern on the channel you played, not on the Playlist.</li>
+          </ul>
+          <p>Unwanted take? <kbd>Ctrl</kbd> + <kbd>Z</kbd> removes it. To tighten timing afterwards, select just the late notes and press <kbd>Ctrl</kbd> + <kbd>Q</kbd> in the <a href="patterns.html#piano-roll">Piano roll</a>. Recording a microphone or guitar instead? See <a href="record.html">Record &amp; comp</a>. Turning a sung or played audio melody into notes is <a href="audio-analysis.html#midi">Convert to MIDI</a>.</p>
+        </section>
+
+        <section>
+          <h2 id="import-midi">Import a MIDI file</h2>
+          <p>A <code>.mid</code> file from another DAW, a chord pack or a website brings its notes in as an editable pattern, played by Synkopa instruments.</p>
+          <ol>
+            <li>Click the Playlist ruler where the file should start.</li>
+            <li>Choose <strong>File → Import MIDI file…</strong> and pick the file. (Or drop the <code>.mid</code> on a Playlist track at the bar you want.)</li>
+            <li>In the dialog, keep ticked only the parts you want, and check the instrument suggested next to each. Drum parts are mapped to library drum sounds.</li>
+            <li>Check <strong>Use the file’s time</strong> if the project should take the file's tempo and meter. A file with only meter changes offers <strong>take the file’s meters</strong>. The option can start checked when the Playlist is empty.</li>
+            <li>To keep the project's tempo and time signatures, clear that option before importing. It controls tempo and meter together.</li>
+            <li>Click <strong>Import</strong>.<span class="result">A new pattern clip appears on the Playlist and the Piano roll opens on one of its parts.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-midi-import.webp"><img src="images/compose-midi-import.webp" width="560" height="319" alt="MIDI import dialog with multiple parts and their destination instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 8.9%; --y: 33.2%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 87.9%; --y: 88.7%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Keep only the parts you want, and check the instrument beside each.</li>
+                <li>Import them as one editable pattern with a clip on the Playlist.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-midi-result.webp"><img src="images/compose-midi-result.webp" width="850" height="430" alt="Piano roll opened on a channel of the imported MIDI pattern." loading="lazy"></a>
+              <span class="shot-pin" data-pin-side="below" style="--x: 13.8%; --y: 3.7%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 92.0%; --y: 93.0%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Switch between the imported parts with the channel selector.</li>
+                <li>Edit the notes here, or switch to SONG to hear the clip in the song.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>When you use the file's time, its tempo changes and time signatures move with the notes to the point where you import the clip. The imported time can replace your existing tempo or meter map. If the grid or tempo changes unexpectedly, undo the import and try again with the option off.</p>
+          <h3>Import one part into an instrument you already set up</h3>
+          <ol>
+            <li>Right-click the channel in the Channel Rack and choose <strong>Import MIDI into this channel…</strong>.</li>
+            <li>Pick one part of the file.</li>
+            <li>Tick <strong>Replace the channel's notes in this pattern</strong> to overwrite, or leave it off to add to them.</li>
+            <li>Click <strong>Import</strong>.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 id="export-midi">Export a pattern or the song as MIDI</h2>
+          <p>Export MIDI to continue a part in another DAW or share an editable melody. MIDI carries note data and musical timing. The other app plays the notes with its own instruments. To share your recorded audio and mix, use <a href="export.html">audio export</a>.</p>
+          <ul>
+            <li><strong>One pattern:</strong> right-click it in the Browser's <strong>PATTERNS</strong> tab and choose <strong>Export pattern as MIDI…</strong>.</li>
+            <li><strong>The whole song:</strong> choose <strong>File → Export song as MIDI…</strong>. It writes the notes from the pattern clips as placed on the Playlist, along with the song's tempo and time-signature changes. A tempo glide is written as tempo changes spaced one quarter note apart.</li>
+          </ul>
+          <p>To check the file, import it into a new project. If a pattern's export is greyed out, the pattern has no notes.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Place patterns, create a variation, mark sections, and set tempo, key and lyric pages.">
+  <title>Arrange a song · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html" aria-current="page">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Arrange a song</h1>
+        <p class="lede">You have a few patterns that loop. This page turns them into a song with a beginning, sections and an end: place them on the <strong>Playlist</strong>, vary the repeats, mark the sections, set the tempo and key, and line up the lyrics.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#place-patterns">Place and vary clips</a>
+        <a href="#timeline">Mark and loop sections</a>
+        <a href="#tempo-key">Tempo and song key</a>
+        <a href="#time-signatures">Change time signature</a>
+        <a href="#tempo-map">Change tempo during the song</a>
+        <a href="#notebook">Lyrics in the Notebook</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="place-patterns">Place your patterns and make a variation</h2>
+          <p>Click the four-corner <strong>Fit whole song</strong> icon beside the overview scrollbar (or press <kbd>Shift</kbd>+<kbd>4</kbd>) to show the full arrangement in time without changing track heights. The wider right scrollbar scrolls vertically; drag either end to zoom the lanes.</p>
+          <p>The Playlist is the song's timeline: bars run left to right, tracks top to bottom. Each pattern you place there is a <dfn>clip</dfn>. You need at least one pattern, for example the <a href="patterns.html#patterns">one-bar drum beat</a>, and ideally a second one with a melody.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-arrange-before.webp"><img src="images/compose-arrange-before.webp" width="1080" height="420" alt="Playlist before placing the first drum pattern clip." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 10.2%; --y: 34.9%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 40.6%; --y: 32.6%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Grab <strong>Pattern 1</strong> from the Browser's <strong>PATTERNS</strong> tab.</li>
+                <li>Drop it on the first track at bar 1.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>Press <kbd>F5</kbd> to bring the Playlist to the front, and open the Browser's <strong>PATTERNS</strong> tab.</li>
+            <li>Set the Playlist's <strong>Snap</strong> to <strong>bar</strong>, so clips land exactly on bar lines.</li>
+            <li>Drag the drum pattern onto Track 1 at bar 1.</li>
+            <li>Hold <kbd>Shift</kbd> and drag that clip to bar 2.<span class="result">A copy of the clip sits at bar 2.</span></li>
+            <li>Drag the melody pattern onto Track 2 at bar 2.</li>
+            <li>Switch the toolbar to <strong>SONG</strong> and press <kbd>Space</kbd>.<span class="result">One bar of drums, then the melody joins in.</span></li>
+          </ol>
+          <p class="why">In <strong>PAT</strong>, <kbd>Space</kbd> only loops the current pattern. Arranging always needs <strong>SONG</strong>.</p>
+
+          <h3 id="make-unique">Change one repeat without changing the others</h3>
+          <p>Every clip of a pattern plays the same notes. That is useful (fix a note once, every chorus follows), but a fill should change only the last repeat. <strong>Make unique</strong> gives one clip its own copy of the pattern.</p>
+          <ol>
+            <li>Right-click the name bar of the second drum clip and choose <strong>Make unique</strong>.</li>
+            <li>Double-click that clip.<span class="result">Its new pattern opens in the Channel Rack.</span></li>
+            <li>Change the last few hat steps.</li>
+            <li>Play from bar 1.<span class="result">Bar 1 sounds as before; only bar 2 has the new hats.</span></li>
+          </ol>
+          <p>Both clips changed? Undo the step edit, then do <strong>Make unique</strong> first.</p>
+
+          <h3>Faster ways to fill the Playlist</h3>
+          <table class="windows">
+            <thead><tr><th>To</th><th>Do this</th></tr></thead>
+            <tbody>
+              <tr><td>Place the current pattern</td><td><strong>Draw</strong> tool (<kbd>P</kbd>), click a track</td></tr>
+              <tr><td>Repeat a clip many times</td><td><strong>Paint</strong> tool (<kbd>B</kbd>), drag along the track</td></tr>
+              <tr><td>Duplicate the selection after itself</td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td></tr>
+              <tr><td>Delete a clip</td><td>Right-click it below its name bar</td></tr>
+              <tr><td>Shorten what a clip plays</td><td>Drag its right edge</td></tr>
+              <tr><td>Place a clip off the grid</td><td>Hold <kbd>Alt</kbd> while dragging</td></tr>
+            </tbody>
+          </table>
+          <p>With <strong>Edges</strong> set to <strong>Trim</strong>, drag a clip near its left or right edge to trim it. The clip body below the name offers a wider grip for pattern and audio clips. To resize the track headers, grab the divider from inside the header column.</p>
+          <p>Making a pattern longer stretches its clips on the Playlist up to the next clip on the track. For audio clips (trimming, fades, fitting a loop to the tempo with <strong>Stretch</strong>), see <a href="audio-editing.html">Edit audio clips</a>.</p>
+        </section>
+
+        <section>
+          <h2 id="timeline">Mark the sections and loop one of them</h2>
+          <p><dfn>Markers</dfn> are named labels above the ruler (Intro, Verse, Chorus). They let you jump around a long song and loop one section while you work on it.</p>
+          <ol>
+            <li>Right-click the Playlist ruler at bar 1 and choose <strong>Add marker here</strong>.</li>
+            <li>Type <code>Intro</code> and press <kbd>Enter</kbd>.</li>
+            <li>Add a <code>Verse</code> marker at bar 3 the same way. (Or press <kbd>Alt</kbd> + <kbd>T</kbd> to add a marker at the current song position.)</li>
+            <li>Double-click the <strong>Intro</strong> marker.<span class="result">A loop covers bars 1–2, up to the next marker. Play in SONG to hear it repeat.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-arrange-after.webp"><img src="images/compose-arrange-after.webp" width="1080" height="420" alt="Playlist with two drum clips, a section marker and a loop range." loading="lazy"></a>
+              <span class="shot-pin" data-pin-side="below" style="--x: 39.9%; --y: 24.3%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 46.3%; --y: 29.5%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 49.4%; --y: 37.4%" aria-hidden="true">3</span>
+              <span class="shot-pin" data-pin-side="below" style="--x: 42.1%; --y: 4.0%" aria-hidden="true">4</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Click the <strong>Intro</strong> marker to jump to its bar.</li>
+                <li>The highlighted ruler area is the loop. Double-click the ruler to clear it.</li>
+                <li>This second clip plays the same pattern as the first.</li>
+                <li><strong>SONG</strong> plays the Playlist.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <table class="windows">
+            <thead><tr><th>To</th><th>Do this</th></tr></thead>
+            <tbody>
+              <tr><td>Jump to a section</td><td>Click its marker, or <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> for the previous / next one</td></tr>
+              <tr><td>Move a section boundary</td><td>Drag the marker</td></tr>
+              <tr><td>Rename, delete or loop a section</td><td>Right-click the marker</td></tr>
+              <tr><td>Loop any range</td><td>Drag across the ruler</td></tr>
+              <tr><td>Clear the loop</td><td>Double-click the ruler</td></tr>
+              <tr><td>Set where <kbd>Space</kbd> starts</td><td>Click the ruler</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 id="tempo-key">Set the tempo and the song key</h2>
+          <p>The <dfn>tempo</dfn> (BPM, beats per minute) sets the speed of everything. The <dfn>song key</dfn> is the scale your notes belong to; setting it highlights that scale in every Piano roll, so wrong notes are easy to avoid.</p>
+          <h3>Tempo</h3>
+          <ul>
+            <li>Drag up or down on the <strong>BPM</strong> value in the toolbar, or scroll over it.</li>
+            <li>Right-click it for preset tempos and half or double tempo.</li>
+            <li>Know the feel but not the number? Click <strong>TAP</strong> on every beat.</li>
+          </ul>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to turn on the metronome, then play a few bars to check the speed.</p>
+          <h3>Song key</h3>
+          <ol>
+            <li>Click <strong>No key</strong> next to the BPM.</li>
+            <li>Choose the root and the scale, for example <strong>C</strong> and <strong>Minor</strong>.<span class="result">The Piano roll shades the notes of C minor. Notes you already wrote keep their pitch.</span></li>
+          </ol>
+          <p>To remove the guide, open the picker again and choose <strong>No key</strong>.</p>
+        </section>
+
+        <section>
+          <h2 id="time-signatures">Change time signature</h2>
+          <p>A new song starts in 4/4. Use a time signature change to put a section of three quarter notes or seven eighth notes per bar on its own grid. Time signatures and tempo maps are available in Synkopa 0.9.37 and later.</p>
+          <ol>
+            <li>If a loop is highlighted, double-click the ruler to clear it so a right-click opens the ruler menu.</li>
+            <li>Set the Playlist's <strong>Snap</strong> to <strong>bar</strong> if the change should land on an existing bar line.</li>
+            <li>To put a bridge in 7/8, right-click the Playlist ruler at the first bar of the bridge and choose <strong>Add time signature…</strong>.</li>
+            <li>Type <code>7/8</code> and press <kbd>Enter</kbd>.<span class="result">A 7/8 label appears on the ruler. The bar lines, bar snapping and metronome accents follow the new meter from there.</span></li>
+            <li>To return to 4/4, add another time signature at the next section and type <code>4/4</code>.</li>
+          </ol>
+          <p>To set the meter for the whole song, start at bar 1. Drag a signature label to move the change, right-click it and choose <strong>Set meter…</strong> to edit it, or double-click it to remove it.</p>
+        </section>
+
+        <section>
+          <h2 id="tempo-map">Change tempo during the song</h2>
+          <p>The <strong>Tempo</strong> lane sits just above the Playlist ruler. Try a gradual rise from 110 BPM at bar 5 to 140 BPM at bar 9.</p>
+          <ol>
+            <li>In a project with no tempo points, set the toolbar's base tempo to <strong>110 BPM</strong>.</li>
+            <li>Right-click in the <strong>Tempo</strong> lane at bar 5 and choose <strong>Add tempo point here</strong>. The new point uses the base tempo.</li>
+            <li>Add a second point at bar 9. Right-click that point, choose <strong>Type a BPM…</strong> and enter <code>140</code>.</li>
+            <li>Right-click the point at bar 5 and turn on <strong>Glide to the next point</strong>.</li>
+            <li>In <strong>SONG</strong> mode, play across bars 5–9.<span class="result">The song speeds up into bar 9, and the toolbar shows the tempo at the playhead.</span></li>
+          </ol>
+          <figure>
+            <a class="shot" href="images/playlist-tempo-meter.webp"><img src="images/playlist-tempo-meter.webp" width="1484" height="237" alt="Playlist with the Tempo lane above the ruler. The line rises from 110 BPM at bar 5 to 140 BPM at bar 9. The ruler shows 7/8 at bar 5 and 4/4 at bar 7." loading="lazy"></a>
+            <figcaption>The Tempo lane is above the ruler. The 7/8 and 4/4 labels sit on the ruler itself.</figcaption>
+          </figure>
+          <p>Leave <strong>Glide to the next point</strong> off for an instant change at the next point. Drag a point to move it or change its BPM. Double-click a point to remove it.</p>
+          <aside class="note"><p>Changing <strong>BPM</strong> in the toolbar clears the tempo map. Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> to restore it. <a href="audio-editing.html#stretch">Follow project tempo</a> on audio clips applies to constant BPM changes.</p></aside>
+          <details>
+            <summary>Set the same tempo map from the command line</summary>
+            <p>On a copy of a 4/4 project that is closed in the app, run the following command. It holds 110 BPM from the start, then ramps from bar 5 to bar 9. The positions are measured in quarter notes from the start.</p>
+            <pre><code>synkopa -p song.synkopa apply --json '[{"op":"setTempoPoints","points":[{"beat":0,"bpm":110},{"beat":16,"bpm":110,"ramp":true},{"beat":32,"bpm":140}]}]' --label "Raise tempo into chorus"</code></pre>
+            <p>Add <code>--dry-run</code> to preview the edit. See <a href="cli.html">Work from the command line</a> for more on editing project files.</p>
+          </details>
+        </section>
+
+        <section>
+          <h2 id="notebook">Line up lyrics in the Notebook</h2>
+          <p>The <strong>Notebook</strong> keeps lyrics with the project, one line per bar, and highlights the current line while the song plays. That shows at a glance whether a verse fits its section.</p>
+          <ol>
+            <li>Press <kbd>F8</kbd> to open the Notebook.</li>
+            <li>Double-click the page tab and rename it <code>Verse</code>.</li>
+            <li>Type one line of lyrics per bar. An empty line is a bar of rest. A heading in brackets, such as <code>[Verse]</code>, takes no bar.</li>
+            <li>Click <strong>+ New page</strong> for the chorus and set its <strong>from bar</strong> to the bar of your Chorus marker.</li>
+            <li>Play in <strong>SONG</strong>.<span class="result">The playing page's tab lights up, and on that page the current line is highlighted and scrolls along.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/compose-notebook.webp"><img src="images/compose-notebook.webp" width="460" height="540" alt="Notebook with lyric pages and a chorus starting at bar 5." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 22.1%; --y: 9.0%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 92.0%; --y: 8.5%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 5.7%; --y: 21.0%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Name a page after the section it belongs to.</li>
+                <li><strong>from bar</strong>: the bar where this page's first line plays.</li>
+                <li>Click a bar number to move the playhead there.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>The text runs a bar late or early? Check <strong>from bar</strong>, and remember that every empty line counts as a bar. Lyrics are saved with the project (<kbd>Ctrl</kbd> + <kbd>S</kbd>); a deleted page comes back with <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</p>
+          <p>Next: <a href="record.html">record vocals</a>, <a href="mix.html">mix the song</a> or <a href="export.html">export it</a>.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

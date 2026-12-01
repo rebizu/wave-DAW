@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Export a song as WAV, FLAC or MP3, a seamless loop, or stems, and share the editable project as a ZIP.">
+  <title>Export &amp; share · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html" aria-current="page">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Export and share</h1>
+        <p class="lede">Exporting turns your project into audio files anyone can play: one finished song, a loop that repeats seamlessly, or <dfn>stems</dfn> (one file per mixer insert) for someone who will mix or master it elsewhere. To hand over the editable project itself, pack it as a ZIP.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#mix">Export the song</a>
+        <a href="#loop">Export a seamless loop</a>
+        <a href="#stems">Export stems</a>
+        <a href="#project">Share the project</a>
+        <a href="#more">Other exports</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="mix">Export the song as WAV, FLAC or MP3</h2>
+          <p>Do this when the song is finished, or whenever you want to play a draft on your phone or send it to someone.</p>
+          <ol>
+            <li>Choose <strong>File → Export audio…</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>).</li>
+            <li>Set <strong>Output</strong> to <strong>Mix</strong>: one file with everything.</li>
+            <li>Set <strong>Range</strong> to <strong>Song</strong> for the whole Playlist, or <strong>Pattern</strong> for the current pattern alone.</li>
+            <li>Choose a <strong>Format</strong>: <strong>WAV</strong> for full quality (to master or edit further), <strong>FLAC</strong> for the same quality in a file about half the size (what distributors and streaming platforms ask for), <strong>MP3</strong> for a small file to share.</li>
+            <li>Choose a <strong>Tail</strong>: <strong>2 s</strong> or <strong>8 s</strong> leave time after the end for the last reverb or delay to fade. <strong>Cut</strong> stops exactly at the end.</li>
+            <li>Click <strong>Export…</strong> and choose where to save.<span class="result">When it finishes, the status line names the file, its length and its peak level, and how many samples clipped, if any.</span></li>
+            <li>Open the file in any player and listen to the start, the loudest part and the ending.</li>
+          </ol>
+          <p>If the ending is cut off, export again with a longer Tail. If the export reports clipped samples, the mix is too loud: turn the faders down, or keep a Limiter or the Master effect last on the Master insert (see <a href="mastering.html">Master and measure</a>).</p>
+          <h3>Format settings</h3>
+          <dl class="terms">
+            <dt>MP3 quality</dt>
+            <dd>320 kbps is the best.</dd>
+            <dt>Bit depth (WAV)</dt>
+            <dd><strong>16</strong> for CD and the widest compatibility, <strong>24</strong> for masters and delivery, <strong>32 float</strong> for further editing (nothing above 0 dB clips).</dd>
+            <dt>Bit depth (FLAC)</dt>
+            <dd><strong>16</strong> or <strong>24</strong>. FLAC is lossless: it plays back exactly like a WAV of the same bit depth. Stems export to FLAC too. A seamless loop (<strong>Wrap</strong>) needs WAV.</dd>
+            <dt>Dither</dt>
+            <dd>Adds a tiny amount of noise when converting to 16 or 24 bits, so fades end in soft hiss instead of distortion. Leave it on for 16-bit.</dd>
+            <dt>Sample rate</dt>
+            <dd><strong>48 kHz</strong> for video and most streaming, <strong>44.1 kHz</strong> for CD.</dd>
+          </dl>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/export.webp"><img src="images/export.webp" width="825" height="370" alt="Synkopa Export dialog set to a WAV mix of the whole song." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 20%; --y: 29%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 29%; --y: 42%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 91%; --y: 88%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Output: Mix</strong> makes one file.</li>
+                <li><strong>Range: Song</strong> uses the whole Playlist.</li>
+                <li><strong>Export…</strong> renders the file.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <div class="note"><p>Empty Playlist? <strong>Song</strong> would be silence, and the dialog offers to export the current pattern instead.</p></div>
+        </section>
+
+        <section>
+          <h2 id="loop">Export a loop that repeats seamlessly</h2>
+          <p>A loop for a sample pack or a beat to reuse must repeat without a gap or a click. <strong>Wrap</strong> takes the reverb and delay that ring past the end and mixes them into the start, so the file is exactly one pass long and still sounds continuous.</p>
+          <ol>
+            <li>Drag across the Playlist ruler from the first bar of the loop to the bar where it should repeat.<span class="result">The selected range is highlighted.</span></li>
+            <li>Play it in <strong>SONG</strong> and listen across the join.</li>
+            <li>Open <strong>File → Export audio…</strong> and set <strong>Output</strong> to <strong>Mix</strong>, <strong>Range</strong> to <strong>Loop</strong> and <strong>Format</strong> to <strong>WAV</strong>.</li>
+            <li>Set <strong>Tail</strong> to <strong>Wrap</strong>, then click <strong>Export…</strong>.</li>
+            <li>Drag the WAV into a project at the same tempo and place two copies end to end.<span class="result">They play as one continuous loop.</span></li>
+          </ol>
+          <p>Hear a gap or a doubled beat? Check that the ruler selection starts and ends exactly on the bars you meant.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/export-loop-settings.webp"><img src="images/export-loop-settings.webp" width="660" height="292" alt="Export set to Mix, Loop, WAV, and Wrap, with a duration of 7.1 seconds." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 35.6%; --y: 42%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 35.6%; --y: 55%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Loop</strong> uses the range selected on the ruler.</li>
+                <li><strong>Wrap</strong> carries the tail across the join.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="stems">Export stems for mixing or mastering elsewhere</h2>
+          <p>Stems let a mix engineer or another program rebuild your song: each Mixer insert that has sound becomes its own file, named after the insert. All files have the same start and length, so they line up when placed at the same point. Each stem includes its insert's effects, fader and pan, but not the Master insert's effects.</p>
+          <ol>
+            <li>Name the Mixer inserts clearly (double-click a name). The file names come from them.</li>
+            <li>Unmute every insert you want exported. Muted inserts are skipped; solo is ignored.</li>
+            <li>Open <strong>File → Export audio…</strong> and set <strong>Output</strong> to <strong>Stems</strong>.</li>
+            <li>Set <strong>Master</strong> to <strong>Include</strong> to add the finished mix, with the Master effects, as a reference file.</li>
+            <li>Choose <strong>WAV</strong>, then click <strong>Pick folder…</strong> and choose an empty folder.<span class="result">One WAV per insert appears in the folder, plus the master mix if you included it.</span></li>
+          </ol>
+          <p>To check the stems, drag them from your file manager onto separate Playlist tracks of an empty project at the same tempo, all at the same start, and play them.</p>
+          <div class="note"><p>A bus and the inserts that feed it are all exported. When you rebuild the song, use either the bus or its sources, not both, or that part plays twice as loud. The reassembled stems can also sound different from the master mix if the Master insert has a compressor or limiter.</p></div>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/export-stems-settings.webp"><img src="images/export-stems-settings.webp" width="660" height="330" alt="Export set to Stems with Master included, Song range and WAV encoding." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 26.4%; --y: 25.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 21.5%; --y: 37%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 88%; --y: 89%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Stems</strong> writes one file per Mixer insert.</li>
+                <li><strong>Include</strong> adds the finished master mix as a reference.</li>
+                <li><strong>Pick folder…</strong> chooses where the files go.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="project">Share the editable project</h2>
+          <p>A <code>.synkopa</code> file refers to samples and recordings stored elsewhere on your computer. To send the project to another computer, pack everything into one ZIP.</p>
+          <ol>
+            <li>Save the project (<kbd>Ctrl</kbd> + <kbd>S</kbd>).</li>
+            <li>Choose <strong>File → Export project as ZIP…</strong> and save the file.<span class="result">The ZIP holds the project, its samples and its recorded takes.</span></li>
+            <li>To test it, extract the ZIP into a new folder and open the <code>.synkopa</code> file inside.<span class="result">The audio plays.</span></li>
+          </ol>
+          <p>Tell the recipient to extract the whole ZIP and keep the <code>Audio</code> folder next to the project file. Third-party plugins are not included, nor files loaded inside them: list them separately, and send a mix or stems too, so the song can be heard without those plugins.</p>
+        </section>
+
+        <section>
+          <h2 id="more">Other exports</h2>
+          <ul>
+            <li><strong>Export in place</strong> (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd>, also in the File menu and a clip's menu): turns the selected clips, with their mixer effects, into one audio clip on a new track below and mutes the originals. Use it to commit a part with its effects, or to edit it as audio.</li>
+            <li><strong>File → Export song as MIDI…</strong>: writes the notes as a standard MIDI file, one track per channel, to open in another program.</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Save a Synkopa song, keep versions, recover work after a crash, relink missing audio and move a project to another computer.">
+  <title>Save and recover projects · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <header class="toolbar">
+        <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+        <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          Search <kbd data-search-key>Ctrl K</kbd>
+        </button>
+      </header>
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html" aria-current="page">Save &amp; recover projects</a></li>
+          </ul>
+          <p>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <h1>Save and recover projects</h1>
+        <p class="lede">Save your song, keep earlier versions, get your work back after a crash, fix audio files that went missing and move a project to another computer. Read the first section before your first save; come back to the others when something goes wrong.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#save">Save and reopen a song</a>
+        <a href="#versions">Try an idea without losing the old one</a>
+        <a href="#backup">Get your work back</a>
+        <a href="#relink">Fix missing audio</a>
+        <a href="#portable">Move a project to another computer</a>
+      </nav>
+      <article class="prose">
+        <section>
+          <h2 id="save">Save and reopen a song</h2>
+          <p>A song is saved as one <code>.synkopa</code> project file. It holds your patterns, the Playlist, the Mixer and every setting. Audio files are not inside it: the project points to them where they are on disk.</p>
+          <ol>
+            <li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> (or choose <strong>File → Save</strong>).</li>
+            <li>Choose a folder for the song, type a name and confirm.<span class="result">The status line under the menus says <strong>Saved</strong> with the file's path.</span></li>
+          </ol>
+          <p>On save, audio you recorded moves from a temporary folder into a folder next to the project named after it: <code>Song.synkopa</code> keeps its takes in <code>Song Audio</code>. Samples you imported stay where they were.</p>
+          <p>To open a song again, choose <strong>File → Open…</strong> (<kbd>Ctrl</kbd> + <kbd>O</kbd>) or pick it from <strong>File → Open recent</strong>. A project marked <em>(missing)</em> in that list was moved or deleted; find it with <strong>Open…</strong>. Projects saved by older versions as <code>.wave</code> files still open.</p>
+          <p>If the open song has unsaved changes, Synkopa asks before it opens another one.</p>
+        </section>
+
+        <section>
+          <h2 id="versions">Try an idea without losing the old one</h2>
+          <p>Before a big change, such as a new arrangement or a different drum sound, keep the current version as it is.</p>
+          <ol>
+            <li>Press <kbd>Ctrl</kbd> + <kbd>N</kbd> (<strong>File → Save new version</strong>).<span class="result">Synkopa saves a copy next to the current file with the next number (<code>Beat</code> becomes <code>Beat_2</code>) and you continue working in the copy. The earlier file stays as it was.</span></li>
+          </ol>
+          <p>To pick a name or folder yourself, use <strong>File → Save as…</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>). A new, empty project is <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>.</p>
+          <h3 id="templates">Start from a template</h3>
+          <p>If you begin most songs the same way, for example with your drum kit, a favourite synth and the Mixer already set up, keep that setup as a template.</p>
+          <ol>
+            <li>Build the starting point, then choose <strong>File → Save as template…</strong>, type a name and press <kbd>Enter</kbd>.<span class="result">The status line says the template was saved.</span></li>
+            <li>To start a song from it, choose <strong>File → New from template</strong> and pick the name.<span class="result">A new, unnamed project opens with the template's content. The template itself stays as it was.</span></li>
+          </ol>
+          <p>Saving a template under a name that already exists replaces that template. If the open project has unsaved changes, Synkopa asks before it opens a template. Audio the template uses stays where it is on disk, so a template that points to moved or deleted files opens with them missing.</p>
+        </section>
+
+        <section>
+          <h2 id="backup">Get your work back</h2>
+          <p>Choose the recovery option that fits what happened:</p>
+          <dl class="terms">
+            <dt>Undo</dt>
+            <dd><kbd>Ctrl</kbd> + <kbd>Z</kbd> takes back any edit, one step at a time. <strong>Edit → Undo</strong> names the step.</dd>
+            <dt>Autosave</dt>
+            <dd>Every 2 minutes Synkopa keeps a recovery copy of your unsaved changes. It never writes over your project file: that changes only when you save.</dd>
+            <dt>Backup file</dt>
+            <dd>Each save keeps the previous save next to the project as <code>Song (backup).synkopa</code>.</dd>
+          </dl>
+
+          <h3>After closing an unnamed project</h3>
+          <p><strong>File → Open recent → Recent drafts</strong> keeps the last three edited projects you left without naming, even if you closed one before the first autosave. Choose a sketch by its date, tempo and track count, then press <kbd>Ctrl</kbd> + <kbd>S</kbd> to give it a permanent name. Leaving a reopened sketch updates the same entry. An untouched new project takes no slot.</p>
+          <figure><img src="images/recent-drafts.webp" width="521" height="443" loading="lazy" alt="The Open recent submenu showing an unnamed draft at 139 BPM, below the recent project files."></figure>
+
+          <h3>After a crash</h3>
+          <ol>
+            <li>Start Synkopa again.<span class="result">It asks <strong>Recover unsaved project?</strong> and says when the copy was made.</span></li>
+            <li>Click <strong>Recover</strong>.<span class="result">The song opens with your autosaved changes, still unsaved.</span></li>
+            <li>Play it to check it, then press <kbd>Ctrl</kbd> + <kbd>S</kbd> to keep it. To keep the old file untouched, use <strong>Save as…</strong> instead.</li>
+          </ol>
+          <p><strong>Not now</strong> keeps the copy and asks again at the next start. <strong>Delete copy</strong> throws it away.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/project-recover.webp"><img src="images/project-recover.webp" width="550" height="225" alt="Recovery prompt for a project that closed before its first save." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 85%; --y: 80%" aria-hidden="true">1</span>
+            </div>
+            <figcaption><ol><li>Recover opens the copy so you can listen to it and save it.</li></ol></figcaption>
+          </figure>
+
+          <h3>After saving something you did not want</h3>
+          <ol>
+            <li>Choose <strong>File → Open…</strong> and open <code>Song (backup).synkopa</code> next to your project.<span class="result">You get the song as it was one save earlier.</span></li>
+            <li>Choose <strong>File → Save as…</strong> and give it a new name before you continue.</li>
+          </ol>
+
+          <h3>Change how often autosave runs</h3>
+          <p>Open <strong>File → Settings… → General</strong> and pick an <strong>Autosave</strong> interval under <strong>Project</strong>, or <strong>Off</strong>.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/settings-general.webp"><img src="images/settings-general.webp" width="1150" height="850" alt="General settings showing the project Autosave interval." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 66%; --y: 36.5%" aria-hidden="true">1</span>
+            </div>
+            <figcaption><ol><li>The Autosave interval, under Project.</li></ol></figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="relink">Fix missing audio</h2>
+          <p>If you move, rename or delete an audio file a project uses, its clips play silence and show <strong>FILE MISSING</strong>. Synkopa opens the <strong>Missing audio</strong> window when you open such a project, and the toolbar shows a <strong>missing</strong> count until you fix it. Point Synkopa at the files and the song plays again.</p>
+          <ol>
+            <li>If the window is closed, click the <strong>missing</strong> count in the toolbar.<span class="result">The <strong>Missing audio</strong> window lists each missing file and how many clips use it.</span></li>
+            <li>If you moved a whole folder, click <strong>Search folder…</strong> and choose the folder the files are in now.<span class="result">Synkopa looks through it and its subfolders and relinks each file it finds once, with the right length.</span></li>
+            <li>If a file matched more than once, choose the right one and click <strong>Use</strong>.</li>
+            <li>For a file you renamed, click <strong>Locate…</strong> next to it and pick the file yourself.</li>
+            <li>Play the song, then save.</li>
+          </ol>
+          <p>A missing <em>library sample</em> needs its kit installed in the Browser's Library instead. If a relinked file has a different length, Synkopa warns you: check the ends of its clips. Relinked the wrong file? <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes it. You can also relink one clip: open its menu and choose <strong>Relink missing file…</strong>.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/project-relink.webp"><img src="images/project-relink.webp" width="800" height="373" alt="Missing audio dialog with two missing takes, a folder search, and a Locate button for each take." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 11%; --y: 35%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 92%; --y: 47%" aria-hidden="true">2</span>
+            </div>
+            <figcaption><ol>
+              <li>Search folder: finds every missing file in a folder and its subfolders.</li>
+              <li>Locate: pick one renamed or moved file yourself.</li>
+            </ol></figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="portable">Move a project to another computer</h2>
+          <p>Because audio files live outside the project file, copying only the <code>.synkopa</code> file leaves its audio behind. Export a ZIP that collects everything.</p>
+          <ol>
+            <li>If the project uses <a href="arrangement.html#tempo-map">tempo changes</a> or <a href="arrangement.html#time-signatures">time signatures</a>, confirm the other computer runs Synkopa 0.9.37 or newer. Saving the project in 0.9.36 or older drops those changes.</li>
+            <li>Fix any <a href="#relink">missing audio</a> first.</li>
+            <li>Choose <strong>File → Export project as ZIP…</strong> and pick where to save it.<span class="result">The status line says <strong>ZIP exported</strong>. The ZIP holds the project and an <code>Audio</code> folder with every sample and take.</span></li>
+            <li>On the other computer, unzip the whole file.</li>
+            <li>Open the <code>.synkopa</code> file. Keep the <code>Audio</code> folder next to it.<span class="result">The song plays with all its audio.</span></li>
+          </ol>
+          <p>Third-party plugins are not in the ZIP: install them on the other computer too. Samples loaded inside a third-party plugin are not collected either. A plugin that is missing keeps its slot and settings, so the project opens and saves unchanged and plays again once the plugin is installed.</p>
+          <p>Sending the song to someone with different plugins? Add a <a href="export.html#mix">rendered mix</a> so they can hear how it should sound.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
