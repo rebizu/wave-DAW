@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Synkopa keyboard shortcuts by window, a glossary of music-production terms, fixes for common problems and where to get help.">
+  <title>Shortcuts &amp; help · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+    <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+      Search <kbd data-search-key>Ctrl K</kbd>
+    </button>
+    <nav class="toplinks" aria-label="Synkopa">
+      <a href="https://miskibin.github.io/synkopa/">Website<svg class="i sm" aria-hidden="true"><use href="images/ui-icons.svg#external"/></svg></a>
+      <a href="https://github.com/miskibin/synkopa"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#github"/></svg>GitHub</a>
+      <a class="get" href="https://github.com/miskibin/synkopa/releases/latest"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#download"/></svg>Download</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#start"/></svg>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#build"/></svg>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#record"/></svg>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#reference"/></svg>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html" aria-current="page">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">›</span><span>Reference</span></nav>
+        <h1>Shortcuts and help</h1>
+        <p class="lede">Look up a key, a word you do not know, or a fix for a common problem. If your question is not answered here, the last section says where to ask.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#shortcuts">Keyboard shortcuts</a>
+        <a href="#glossary">Glossary</a>
+        <a href="#playback">The project plays in silence</a>
+        <a href="#recording">The input meter does not move</a>
+        <a href="#third-party-plugins">A plugin does not show up</a>
+        <a href="#find-command">Find a command or ask for help</a>
+        <a href="#more">Report a problem</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="shortcuts">Keyboard shortcuts</h2>
+          <p>Most keys match FL Studio. On macOS, use <kbd>⌘</kbd> wherever this page says <kbd>Ctrl</kbd>. Press <kbd>?</kbd> in the app for the complete list.</p>
+          <p>A key a window uses for itself wins while that window has the keyboard: <kbd>Ctrl</kbd> + <kbd>L</kbd> makes notes legato in the Piano roll but routes channels elsewhere. Click a window to give it the keyboard.</p>
+          <p>On Windows, Synkopa handles typing piano keys when enabled, plus <kbd>Space</kbd>, <kbd>Ctrl</kbd> + <kbd>T</kbd> / <kbd>H</kbd> / <kbd>S</kbd> and <kbd>F5</kbd>–<kbd>F7</kbd>, <kbd>F9</kbd> in a plugin's own window. Other keys go to the plugin. Use the keyboard button in the header to send all keys to the plugin. On Linux, the focused plugin window receives all keys. <a href="instruments.html#plugin-window-keys">Plugin window keyboard details</a>.</p>
+
+          <h3 id="keys-everywhere">Everywhere</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key</th></tr></thead>
+            <tbody>
+              <tr><td>Play or stop</td><td><kbd>Space</kbd></td></tr>
+              <tr><td>Switch between PAT (current pattern) and SONG (the Playlist)</td><td><kbd>L</kbd></td></tr>
+              <tr><td>Record on or off</td><td><kbd>R</kbd></td></tr>
+              <tr><td>Go back to the start of the song</td><td><kbd>Home</kbd></td></tr>
+              <tr><td>Stop and cut every ringing sound</td><td><kbd>Ctrl</kbd> + <kbd>H</kbd></td></tr>
+              <tr><td>Metronome on or off</td><td><kbd>Ctrl</kbd> + <kbd>M</kbd></td></tr>
+              <tr><td>Play notes on the computer keyboard (again: back to shortcuts)</td><td><kbd>Ctrl</kbd> + <kbd>T</kbd></td></tr>
+              <tr><td>Playlist to the front (again: show floating windows)</td><td><kbd>F5</kbd></td></tr>
+              <tr><td>Channel Rack</td><td><kbd>F6</kbd></td></tr>
+              <tr><td>Piano roll of the selected channel</td><td><kbd>F7</kbd></td></tr>
+              <tr><td>Notebook (lyrics)</td><td><kbd>F8</kbd></td></tr>
+              <tr><td>Browser</td><td><kbd>Alt</kbd> + <kbd>F8</kbd></td></tr>
+              <tr><td>Mixer</td><td><kbd>F9</kbd></td></tr>
+              <tr><td>MIDI mappings (every hardware controller link)</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd></td></tr>
+              <tr><td>Full screen</td><td><kbd>F11</kbd></td></tr>
+              <tr><td>New empty pattern / rename the current pattern</td><td><kbd>F4</kbd> / <kbd>F2</kbd></td></tr>
+              <tr><td>Pick pattern 1–9 / next / previous</td><td>Number pad <kbd>1</kbd>–<kbd>9</kbd> / <kbd>+</kbd> / <kbd>−</kbd></td></tr>
+              <tr><td>Undo / redo</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td></tr>
+              <tr><td>Save / save as</td><td><kbd>Ctrl</kbd> + <kbd>S</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td></tr>
+              <tr><td>Save a new version (Beat → Beat_2)</td><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td></tr>
+              <tr><td>New project / open</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> / <kbd>Ctrl</kbd> + <kbd>O</kbd></td></tr>
+              <tr><td>Export audio</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td></tr>
+              <tr><td>Add a marker at the song position</td><td><kbd>Alt</kbd> + <kbd>T</kbd></td></tr>
+              <tr><td>Find a command</td><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td></tr>
+              <tr><td>Ask ChatGPT about Synkopa</td><td><kbd>F1</kbd></td></tr>
+              <tr><td>Close the window in front, or deselect</td><td><kbd>Esc</kbd></td></tr>
+            </tbody>
+          </table></div>
+          <p>While <kbd>Ctrl</kbd> + <kbd>T</kbd> is on, the bottom letter row (<kbd>Z</kbd> <kbd>S</kbd> <kbd>X</kbd> <kbd>D</kbd> <kbd>C</kbd>…) plays from C4 and the top row (<kbd>Q</kbd> <kbd>2</kbd> <kbd>W</kbd> <kbd>3</kbd> <kbd>E</kbd>…) an octave higher. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> change the octave. Those keys play notes instead of their shortcuts until you press <kbd>Ctrl</kbd> + <kbd>T</kbd> again. Synkopa remembers whether it was on and its octave the next time it starts.</p>
+
+          <h3 id="keys-playlist">Playlist</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key or gesture</th></tr></thead>
+            <tbody>
+              <tr><td>Tools: Draw, Paint, Delete, Mute, Slice, Select</td><td><kbd>P</kbd> <kbd>B</kbd> <kbd>D</kbd> <kbd>T</kbd> <kbd>C</kbd> <kbd>E</kbd></td></tr>
+              <tr><td>Delete a clip / every clip a stroke crosses</td><td>Right-click it / right-drag</td></tr>
+              <tr><td>Mute or unmute many clips at once</td><td>Double right-click empty space, hold the second click and drag over the clips (the first clip crossed decides mute or unmute)</td></tr>
+              <tr><td>Open a clip's menu</td><td>Right-click the bar with its name</td></tr>
+              <tr><td>Copy a clip</td><td><kbd>Shift</kbd> + drag it</td></tr>
+              <tr><td>Select with a box / add to the selection</td><td><kbd>Ctrl</kbd> + drag / <kbd>Ctrl</kbd> + click</td></tr>
+              <tr><td>Move without snapping to the grid</td><td>Hold <kbd>Alt</kbd> while dragging</td></tr>
+              <tr><td>Select all / deselect</td><td><kbd>Ctrl</kbd> + <kbd>A</kbd> / <kbd>Ctrl</kbd> + <kbd>D</kbd></td></tr>
+              <tr><td>Duplicate after the selection</td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td></tr>
+              <tr><td>Copy / cut / paste</td><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td></tr>
+              <tr><td>Mute or unmute the selection</td><td><kbd>Alt</kbd> + <kbd>M</kbd></td></tr>
+              <tr><td>Open a pattern clip / an audio clip</td><td>Double-click it</td></tr>
+              <tr><td>Set where playback starts</td><td>Click the ruler</td></tr>
+              <tr><td>Draw a loop / remove it</td><td>Drag on the ruler / double-click the ruler</td></tr>
+              <tr><td>Zoom in or out at the pointer</td><td><kbd>Page Up</kbd> / <kbd>Page Down</kbd>, or <kbd>Ctrl</kbd> + wheel</td></tr>
+              <tr><td>Show the whole song</td><td><kbd>Shift</kbd> + <kbd>4</kbd></td></tr>
+              <tr><td>Follow the playhead on or off</td><td><kbd>F</kbd></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="keys-rack">Channel Rack</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key or gesture</th></tr></thead>
+            <tbody>
+              <tr><td>Turn a step on / off</td><td>Click / right-click it</td></tr>
+              <tr><td>Paint or clear many steps</td><td>Drag / right-drag over them</td></tr>
+              <tr><td>Hear one channel</td><td><kbd>Ctrl</kbd> + click its name</td></tr>
+              <tr><td>Channel menu (Piano roll, fill, rename…)</td><td>Right-click the channel</td></tr>
+              <tr><td>Turn a channel off or on / solo it (only it plays; again: all back on)</td><td>Click its light / right-click or <kbd>Ctrl</kbd> + click it</td></tr>
+              <tr><td>Give the channel its own mixer insert</td><td>Double-click the insert box</td></tr>
+              <tr><td>Route the channel to another mixer insert</td><td>Drag the insert box up or down, or turn the mouse wheel over it (up: a higher insert number; the Mixer follows)</td></tr>
+              <tr><td>Select a channel to play it (typing keyboard, MIDI, Piano roll) without opening it</td><td>Click the arrow at the right end of its row (<kbd>Shift</kbd>: a range, <kbd>Ctrl</kbd>: add or remove one)</td></tr>
+              <tr><td>Open the Piano roll of a row with melodic notes</td><td>Click or right-click its mini piano roll</td></tr>
+              <tr><td>Resize the floating Rack</td><td>Drag its corner grip: the width snaps to whole beats; with <strong>Auto height</strong> (title bar menu) the height follows the channels</td></tr>
+              <tr><td>Select the channel above or below</td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+              <tr><td>Move the selected channel up or down (while the rack is open, also after a click elsewhere; not from the Piano roll)</td><td><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+              <tr><td>Graph editor (velocity, pan per step)</td><td><kbd>G</kbd></td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="keys-roll">Piano roll</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key or gesture</th></tr></thead>
+            <tbody>
+              <tr><td>Tools: Draw, Paint, Erase, Select, Chord stamp</td><td><kbd>P</kbd> <kbd>B</kbd> <kbd>D</kbd> <kbd>E</kbd> <kbd>C</kbd></td></tr>
+              <tr><td>Add a note / delete it</td><td>Click / right-click</td></tr>
+              <tr><td>Draw a note to any length</td><td><kbd>Shift</kbd> + drag on empty grid with Draw (<kbd>P</kbd>): the end snaps to the grid, hold <kbd>Alt</kbd> for a length between grid lines (never below a 1/64) — <kbd>Shift</kbd> + click leaves a note one grid step long</td></tr>
+              <tr><td>Select notes with a box / add a box to the selection</td><td><kbd>Ctrl</kbd> + drag / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + drag, in any tool</td></tr>
+              <tr><td>Delete every note a stroke crosses</td><td>Right-drag</td></tr>
+              <tr><td>Mute or unmute notes by sweeping</td><td>Double right-click empty grid, hold the second click and drag over the notes (the first note crossed decides mute or unmute)</td></tr>
+              <tr><td>Mute / unmute the selected notes</td><td><kbd>Alt</kbd> + <kbd>M</kbd> / <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td></tr>
+              <tr><td>Change a note's length</td><td>Drag its right edge</td></tr>
+              <tr><td>Change a note's velocity (loudness)</td><td><kbd>Alt</kbd> + wheel over it</td></tr>
+              <tr><td>Move the selection a semitone / an octave</td><td><kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd> / <kbd>Ctrl</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+              <tr><td>Quantize note starts</td><td><kbd>Ctrl</kbd> + <kbd>Q</kbd></td></tr>
+              <tr><td>Legato (each note lasts until the next)</td><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td></tr>
+              <tr><td>Duplicate to the right</td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td></tr>
+              <tr><td>Arpeggiator</td><td><kbd>Alt</kbd> + <kbd>A</kbd></td></tr>
+              <tr><td>Delete the selected notes</td><td><kbd>Delete</kbd></td></tr>
+            </tbody>
+          </table></div>
+          <p>With nothing selected, quantize, legato, duplicate and the arrow keys act on every note of the channel. Delete only removes a selection.</p>
+
+          <h3 id="keys-mixer">Mixer</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key or gesture</th></tr></thead>
+            <tbody>
+              <tr><td>Show or hide / fill the screen</td><td><kbd>F9</kbd> / double-click its title bar</td></tr>
+              <tr><td>Add an effect to the selected insert</td><td><kbd>Shift</kbd> + <kbd>F9</kbd></td></tr>
+              <tr><td>Rename the selected insert</td><td><kbd>F2</kbd></td></tr>
+              <tr><td>Route the selected Channel Rack channels here</td><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td></tr>
+              <tr><td>Set a fader to 0 dB</td><td>Double-click or <kbd>Alt</kbd> + click the fader</td></tr>
+              <tr><td>Centre the pan</td><td>Double-click, <kbd>Alt</kbd> + click or middle-click the pan knob</td></tr>
+              <tr><td>Solo an insert</td><td>Right-click its <strong>M</strong></td></tr>
+              <tr><td>Insert menu (send, sidechain, effect chains)</td><td>Right-click the strip</td></tr>
+              <tr><td>Reorder effects / move one to another insert</td><td>Drag it (<kbd>Ctrl</kbd>: copy)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 id="keys-knobs">Knobs, faders and the Browser</h3>
+          <div class="table"><table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Key or gesture</th></tr></thead>
+            <tbody>
+              <tr><td>Change a knob or fader / fine</td><td>Drag up or down / hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> while dragging</td></tr>
+              <tr><td>Reset a knob to its default</td><td>Double-click, <kbd>Alt</kbd> + click, or middle click</td></tr>
+              <tr><td>Type a value, automate, reset</td><td>Right-click the control</td></tr>
+              <tr><td>Preview a sample in the Browser / the next one</td><td>Click it / <kbd>↓</kbd></td></tr>
+              <tr><td>Add the selected sample as a channel</td><td><kbd>Enter</kbd></td></tr>
+              <tr><td>Load a Browser sample into the open Sampler, else the selected Sampler channel (keeps its settings)</td><td>Middle-click the sample, or right-click it → <strong>Send to selected sampler</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p>If letter keys play notes instead of running shortcuts, turn off <strong>View → Computer keyboard as piano</strong>. If your laptop's function keys control volume or brightness, hold its <kbd>Fn</kbd> key, or open the windows from the <strong>View</strong> menu.</p>
+        </section>
+
+        <section>
+          <h2 id="glossary">Glossary</h2>
+          <p>The words you meet in Synkopa and in this guide, in plain language.</p>
+          <dl class="terms">
+            <dt id="term-automation">Automation</dt>
+            <dd>A curve on the Playlist that moves a control by itself while the song plays, such as a filter opening over eight bars. See <a href="automation.html">Automate controls</a>.</dd>
+            <dt id="term-bar">Bar, beat, step</dt>
+            <dd>A bar groups notes according to its <a href="arrangement.html#time-signatures">time signature</a>. In the Channel Rack, one step is a sixteenth note. A bar has 16 steps in 4/4, 12 in 3/4 and 14 in 7/8.</dd>
+            <dt id="term-bpm">BPM</dt>
+            <dd>Beats per minute: the tempo of the song, shown in the toolbar.</dd>
+            <dt id="term-buffer">Buffer</dt>
+            <dd>The chunk of sound Synkopa computes ahead of time. Larger means fewer crackles but more delay. See <a href="setup.html#buffer">Fix crackles and delay</a>.</dd>
+            <dt id="term-bus">Bus</dt>
+            <dd>A mixer insert that other inserts send into, so you can treat a group of sounds (all drums, all vocals) with one fader and one set of effects.</dd>
+            <dt id="term-channel">Channel</dt>
+            <dd>One instrument in the Channel Rack: a sample, a synth or a plugin. See <a href="basics.html#model">How Synkopa works</a>.</dd>
+            <dt id="term-clip">Clip</dt>
+            <dd>A block on the Playlist: a pattern, a piece of audio or an automation curve placed in time.</dd>
+            <dt id="term-clipping">Clipping</dt>
+            <dd>Sound louder than the maximum (0 dBFS). It distorts; the toolbar's output meter shows <strong>CLIP</strong>.</dd>
+            <dt id="term-comp">Comp</dt>
+            <dd>Short for composite: one performance built from the best parts of several takes. See <a href="record.html#comp">Record and comp</a>. Not the same as a compressor.</dd>
+            <dt id="term-compressor">Compressor</dt>
+            <dd>An effect that turns loud moments down so a sound stays at a steadier level. See <a href="dynamics.html">EQ and dynamics</a>.</dd>
+            <dt id="term-db">dB, dBFS</dt>
+            <dd>Decibels, the unit of level. 0 dBFS is the loudest a digital file can hold; mix levels are negative numbers below it.</dd>
+            <dt id="term-driver">Driver</dt>
+            <dd>The software that connects Synkopa to your sound hardware: WASAPI or ASIO on Windows, Core Audio on a Mac, ALSA or JACK on Linux.</dd>
+            <dt id="term-eq">EQ</dt>
+            <dd>Equalizer: an effect that makes some frequencies (bass, mids, treble) louder or quieter.</dd>
+            <dt id="term-insert">Insert</dt>
+            <dd>A strip in the Mixer with its own fader, pan and effects. Each channel plays into one insert, and every insert ends in the Master.</dd>
+            <dt id="term-latency">Latency</dt>
+            <dd>The delay between playing or singing something and hearing it back. A smaller buffer lowers it.</dd>
+            <dt id="term-lufs">LUFS</dt>
+            <dd>A measure of how loud a song sounds over time, used by streaming services. Higher (closer to zero) is louder. See <a href="mastering.html">Master and measure</a>.</dd>
+            <dt id="term-master">Master</dt>
+            <dd>The last mixer insert. Everything you hear passes through it.</dd>
+            <dt id="term-midi">MIDI</dt>
+            <dd>Notes as data (which key, when, how hard), not sound. A MIDI keyboard sends them; an instrument channel turns them into sound.</dd>
+            <dt id="term-monitoring">Monitoring</dt>
+            <dd>Hearing your microphone or instrument through Synkopa while you play or record.</dd>
+            <dt id="term-pattern">Pattern</dt>
+            <dd>A short piece of music with notes for any of the channels. You place it on the Playlist as clips.</dd>
+            <dt id="term-playlist">Playlist</dt>
+            <dd>The big timeline where clips are arranged into a song.</dd>
+            <dt id="term-plugin">Plugin</dt>
+            <dd>An instrument or effect from another company, in VST3 format (or LV2 effects on Linux).</dd>
+            <dt id="term-quantize">Quantize</dt>
+            <dd>Move notes onto the nearest grid line so they play exactly in time.</dd>
+            <dt id="term-sample">Sample</dt>
+            <dd>A short recorded sound, such as a kick or a vocal phrase, played by a channel.</dd>
+            <dt id="term-sample-rate">Sample rate</dt>
+            <dd>How many times per second sound is measured, for example 48000 Hz.</dd>
+            <dt id="term-send">Send</dt>
+            <dd>A copy of an insert's sound routed to another insert, such as a shared reverb or a bus.</dd>
+            <dt id="term-sidechain">Sidechain</dt>
+            <dd>Letting one sound control an effect on another, such as the kick briefly turning the bass down. See <a href="mix.html#sidechain">Mix and route</a>.</dd>
+            <dt id="term-stem">Stem</dt>
+            <dd>One part of a song as its own audio file (drums, bass, vocals). Synkopa can export stems or split a finished song into them.</dd>
+            <dt id="term-take">Take</dt>
+            <dd>One recording attempt. Recording over a loop several times keeps every pass as a take, so you can pick the best or comp them.</dd>
+            <dt id="term-transient">Transient</dt>
+            <dd>The short, sharp start of a sound, such as the click of a kick drum.</dd>
+            <dt id="term-true-peak">True peak</dt>
+            <dd>The highest level a file reaches once it is played back, which can be slightly above its highest sample. Measured in dBTP.</dd>
+            <dt id="term-underrun">Underrun</dt>
+            <dd>A moment when the computer could not compute sound in time. You hear a click or crackle.</dd>
+            <dt id="term-velocity">Velocity</dt>
+            <dd>How hard a note is played, which usually sets how loud it is.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2 id="playback">The project plays in silence</h2>
+          <p>Work from the outside in: first check that any sound plays at all, then follow the signal through your song.</p>
+          <ol>
+            <li>Choose <strong>File → Open demo project</strong> and press <kbd>Space</kbd>.<span class="result">If the demo is silent too, the problem is your audio device: see <a href="setup.html#audio">Choose where the sound plays</a>.</span></li>
+            <li>Open your project again. Check the <strong>PAT / SONG</strong> switch in the toolbar: PAT plays only the current pattern, SONG plays the Playlist from the start marker.</li>
+            <li>Check that the channel is not muted in the Channel Rack and that its mixer insert's meter moves.</li>
+            <li>Look for a solo in the Mixer, and for unlit channel lights in the Channel Rack (a solo turns every other light off).</li>
+            <li>Check that the Master meter moves and the main volume in the toolbar is up.</li>
+          </ol>
+          <p>Only some audio clips are silent and say <strong>FILE MISSING</strong>? <a href="projects.html#relink">Relink their audio</a>. <kbd>Space</kbd> does nothing at all? A text box may have the keyboard: click the Playlist and try again.</p>
+        </section>
+
+        <section>
+          <h2 id="recording">The input meter does not move</h2>
+          <p>The <strong>IN</strong> meter in the toolbar shows the level coming from your microphone or instrument. If it stays still, Synkopa is not receiving anything.</p>
+          <ol>
+            <li>In <strong>File → Settings… → Audio</strong>, choose your device under <strong>Input</strong>.</li>
+            <li>Check that the interface is connected and that your operating system allows Synkopa to use the microphone.</li>
+            <li>Right-click the Record button and make sure <strong>Audio</strong> is on.</li>
+            <li>Make sure <strong>Record</strong> is red. If it is off, press <kbd>R</kbd>, then speak or play.<span class="result">The <strong>IN</strong> meter moves.</span></li>
+            <li>If the sound is on one side or from the wrong socket, set <strong>Input channel</strong> in Settings to the socket your microphone is plugged into.</li>
+          </ol>
+          <p>“Recording input could not open … Playback works” usually means another program holds the input, or the input and output are devices that cannot run together. Try the same device for both. More in <a href="record.html#input">Record and comp</a>.</p>
+        </section>
+
+        <section>
+          <h2 id="third-party-plugins">A plugin does not show up</h2>
+          <p>Synkopa hosts VST3 instruments and effects on Windows, macOS and Linux, and LV2 effects on Linux. On a Mac, install the Apple Silicon or Universal version of the plugin. Edit its parameters in Synkopa; the vendor’s editor window is unavailable. Intel-only plugins require an update from the vendor. CLAP and AU plugins are not supported.</p>
+          <ol>
+            <li>Install the plugin into a standard folder: <code>C:\Program Files\Common Files\VST3</code> on Windows, <code>/Library/Audio/Plug-Ins/VST3</code> or <code>~/Library/Audio/Plug-Ins/VST3</code> on macOS, or <code>~/.vst3</code>, <code>/usr/lib/vst3</code> or <code>/usr/local/lib/vst3</code> on Linux.</li>
+            <li>Rescan. For an instrument: in the Channel Rack, <strong>+ Channel → Rescan plugins</strong> (at the end of the plugin instruments). For an effect: select an insert, click <strong>Add effect…</strong> (<kbd>Shift</kbd> + <kbd>F9</kbd>), open <strong>Plugins</strong> and click <strong>Rescan</strong>.<span class="result">The plugin appears in the list. If it shows a reason it cannot run, that reason applies to this plugin.</span></li>
+          </ol>
+          <p>To add a folder outside the standard ones, open <strong>File → Settings… → Plugins → VST3 search folders → Add folder…</strong>. On Linux, “LV2 is unavailable” means the <code>lilv</code> library is missing: install <code>liblilv-0-0</code> (Debian, Ubuntu), <code>lilv-libs</code> (Fedora) or <code>lilv</code> (Arch) and restart Synkopa.</p>
+          <h3>A plugin says it is not loaded</h3>
+          <p>Synkopa tests each new plugin in a separate process first. If the test crashes, the plugin is not loaded: an effect lets the sound pass through unchanged, an instrument stays silent, and its settings stay in the project. Update the plugin, or choose <strong>Load anyway</strong> to load it from now on. If Synkopa closed while a plugin was loaded, the next start lists the loaded plugins; <strong>Block</strong> keeps one out of future scans.</p>
+        </section>
+
+        <section>
+          <h2 id="find-command">Find a command or ask for help</h2>
+          <p>You do not need to remember where every command lives.</p>
+          <ol>
+            <li>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<strong>Help → Find a command</strong>).</li>
+            <li>Type what you want to do, such as <em>export</em>, <em>mixer</em> or <em>reset window layout</em>.<span class="result">Matching commands appear with their shortcuts.</span></li>
+            <li>Pick one and press <kbd>Enter</kbd> to run it.</li>
+          </ol>
+          <p><strong>Help → User guide</strong> opens this documentation in your default browser.</p>
+          <p>If you type a question rather than a command, the list offers <strong>Ask ChatGPT</strong> with your question. It opens ChatGPT in your browser with the question, your Synkopa version and the windows you have open, and asks ChatGPT to consult this user guide before answering. <kbd>F1</kbd>, the <strong>Ask ChatGPT</strong> button next to the menus and <strong>Help → Ask ChatGPT</strong> start a general Synkopa help chat. To hide the button, turn off <strong>File → Settings… → Ask ChatGPT button</strong>; <kbd>F1</kbd> and the Help menu still work. If the question is long, Synkopa copies it instead: paste it into the chat.</p>
+          <p><strong>Help → About Synkopa</strong> shows the version you are running, the date it was released, your system and the licence (GNU AGPL-3.0). From there, <strong>User guide</strong> opens this documentation, <strong>Release notes</strong> opens the GitHub release of your version, <strong>Source code</strong> opens the Synkopa repository on GitHub, and <strong>Copy version info</strong> copies the version, release date and system as plain text for a bug report. A development build that is not in the changelog shows no release date.</p>
+          <p>Elsewhere in Synkopa, the status line under the menus explains the control under the mouse and reports what just happened.</p>
+        </section>
+
+        <section>
+          <h2 id="more">Report a problem</h2>
+          <ul>
+            <li><a href="https://github.com/miskibin/synkopa/issues">Open an issue on GitHub</a> for a bug you can repeat. Say what you did, what you expected and what happened, and paste your version: choose <strong>Help → About Synkopa</strong> and click <strong>Copy version info</strong>.</li>
+            <li>Ask other users on <a href="https://discord.gg/zHMjE3fCY">Discord</a> (<strong>Help → Join the Discord</strong>).</li>
+            <li>See what changed in each version in the <a href="https://github.com/miskibin/synkopa/blob/main/CHANGELOG.md">changelog</a>, or in the app with <strong>Help → What's new</strong>.</li>
+            <li>Script Synkopa from a terminal: <a href="cli.html">CLI and coding agents</a>.</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

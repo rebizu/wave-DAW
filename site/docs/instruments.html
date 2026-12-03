@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick the right instrument for a part, then shape the Sampler, Synthesizer, Synkopa Instruments and Music Box.">
+  <title>Play instruments · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+  <script defer src="envelope-demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+    <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+      Search <kbd data-search-key>Ctrl K</kbd>
+    </button>
+    <nav class="toplinks" aria-label="Synkopa">
+      <a href="https://miskibin.github.io/synkopa/">Website<svg class="i sm" aria-hidden="true"><use href="images/ui-icons.svg#external"/></svg></a>
+      <a href="https://github.com/miskibin/synkopa"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#github"/></svg>GitHub</a>
+      <a class="get" href="https://github.com/miskibin/synkopa/releases/latest"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#download"/></svg>Download</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#start"/></svg>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#build"/></svg>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html" aria-current="page">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html">Find chords &amp; stems</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#record"/></svg>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#reference"/></svg>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">›</span><span>Build a song</span></nav>
+        <h1>Play instruments</h1>
+        <p class="lede">Every sound in a pattern comes from an instrument on a Channel Rack channel. Start with the table below to pick the right one for your part, then jump to that instrument to learn how to shape it.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <a href="#choose">Which instrument?</a>
+          <a href="#sampler">Sampler</a>
+          <a href="#slice-pattern">Chop a loop</a>
+          <a href="#functions">Functions</a>
+          <a href="#synthesizer">Synthesizer</a>
+          <a href="#synth-analog">Analog warmth</a>
+          <a href="#glide">808 and bass slides</a>
+          <a href="#synkopa-instruments">Synkopa Instruments</a>
+          <a href="#grand-piano">Grand Piano</a>
+          <a href="#upright-piano">Upright Piano</a>
+          <a href="#wurlitzer">Wurlitzer EP200</a>
+          <a href="#cp80">Electric Grand CP80</a>
+          <a href="#pianet">Pianet T</a>
+          <a href="#fm-piano">FM Electric Piano</a>
+          <a href="#string-section">String Section</a>
+          <a href="#solo-violin">Solo Violin</a>
+          <a href="#harp">Concert Harp</a>
+          <a href="#flute">Flute</a>
+          <a href="#hollow-body-guitar">Hollow Body Guitar</a>
+          <a href="#jazz-guitar">Jazz Club Guitar</a>
+          <a href="#vibraphone">Vibraphone</a>
+          <a href="#marimba">Marimba</a>
+          <a href="#glockenspiel">Glockenspiel</a>
+          <a href="#tubular-bells">Tubular Bells</a>
+          <a href="#kalimba">Kalimba</a>
+          <a href="#music-box">Music Box</a>
+          <a href="#hybrid">Hybrid</a>
+          <a href="#plugins">Plugin instruments</a>
+        </details>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="choose">Which instrument for which part?</h2>
+          <table class="windows">
+            <thead><tr><th>Instrument</th><th>Use it for</th><th>In <strong>+ Channel</strong></th></tr></thead>
+            <tbody>
+              <tr><td><a href="#sampler"><strong>Sampler</strong></a></td><td>Drums and one-shots, one sound per channel. Also a loop chopped into slices you can replay.</td><td><strong>Browse Samples…</strong> opens the Library</td></tr>
+              <tr><td><a href="#synthesizer"><strong>Synthesizer</strong></a></td><td>808s, basses, leads, pads, plucks, arps and risers. Electronic sounds you can reshape.</td><td>A preset or <strong>Empty synth</strong> under <strong>Synthesizer</strong></td></tr>
+              <tr><td><a href="#synkopa-instruments"><strong>Synkopa Instruments</strong></a></td><td>Parts that should sound played by a person: pianos, electric pianos, strings, guitars, harp, vibraphone.</td><td><strong>Synkopa Instruments</strong></td></tr>
+              <tr><td><a href="#music-box"><strong>Music Box</strong></a></td><td>Delicate bell-like melodies for intros and lullabies. Nothing to download.</td><td><strong>Music Box</strong></td></tr>
+              <tr><td><a href="#hybrid"><strong>Hybrid</strong></a></td><td>Bells, keys, plucks, flutes and pads that mix a recorded instrument with the synth: dark bells, tape pianos, lo-fi flutes.</td><td>A preset under <strong>Hybrid</strong></td></tr>
+              <tr><td><a href="#plugins"><strong>Plugin instruments</strong></a></td><td>A third-party VST3 instrument you already own.</td><td>Under <strong>Plugin instruments (VST3)</strong></td></tr>
+            </tbody>
+          </table>
+          <p>Not sure? <strong>Drums:</strong> samplers. <strong>Bass:</strong> the synthesizer's <strong>808</strong> or <strong>Bass</strong> presets. <strong>Chords that should sound real:</strong> Grand Piano, ready without a download. <strong>Electronic chords and leads:</strong> synthesizer presets.</p>
+          <h3>Add an instrument</h3>
+          <ol>
+            <li>In the Channel Rack, click <strong>+ Channel</strong> below the last channel.</li>
+            <li>Pick an instrument from the menu.<span class="result">A new channel appears at the bottom of the Rack.</span></li>
+            <li>The new channel's window opens. On macOS, VST3 channels open Synkopa’s parameter controls. Later, click the channel's name to open it again, or press <kbd>F7</kbd> to write notes in the <a href="patterns.html#piano-roll">Piano roll</a>.</li>
+          </ol>
+          <p>Every instrument plays from steps, the Piano roll and a <a href="midi.html#keyboard">MIDI keyboard</a>. To click notes and hear the sound, press the <strong>keyboard</strong> button in the title bar of the Synth, Hybrid, Synkopa Instruments, a Music Box or a plugin's settings window: a keyboard appears along the bottom of every such window, and the same button hides it again. A Sampler's window always shows its keyboard, which also sets the root note. To swap the sound of a channel and keep its notes and mixer routing, right-click the channel and choose <strong>Replace</strong>.</p>
+        </section>
+
+        <section>
+          <h2 id="sampler" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#sample"></use></svg>Sampler</h2>
+          <p>The Sampler plays one audio file (a <dfn>sample</dfn>). It is what every drum row in the Rack uses. Choose <strong>+ Channel → Browse Samples…</strong> to open the Browser’s <strong>Library</strong> tab. Preview a sample, then drag it to the bottom of the Rack or right-click it and choose <strong>Add as sampler channel</strong>. For a file from disk, use <strong>Import</strong> in the Browser’s <strong>Audio</strong> tab, then drag it into the Rack. Click the channel’s name to open its Sampler.</p>
+          <p>The top of the window is the same for every channel: its light (click to mute, right-click to solo), <strong>PAN</strong>, <strong>VOL</strong> and, for a sample, <strong>PITCH</strong> in semitones (<strong>FINE</strong> below the waveform adds cents). The box after them is the mixer insert the channel plays into, the same box as in the Channel Rack row: drag it up or down or turn the mouse wheel over it to change it, click it for the list, double-click it to show the insert in the Mixer. A Playlist audio clip opens the same window, with the clip's own pan, volume, pitch and insert.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-sampler.webp"><img src="images/plugin-sampler.webp" width="620" height="484" alt="Hat sampler window: pan, volume, pitch and the mixer box in the header, the Quick fixes, the waveform with its trim handles, Length, and how it plays: Once, Loop, Back and forth." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 3.9%; --y: 25.3%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 14.6%; --y: 17.8%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 18.3%; --y: 10.5%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>The start marker: drag it right to skip the start of the sound. The dot beside it fades the start in.</li>
+                <li><strong>Quick</strong>: trim the silence, take the clicks out, make it loud, fit it to a bar.</li>
+                <li><strong>Shape</strong>: what happens to the sound over each note (envelope, filter, vibrato…).</li>
+              </ol>
+            </figcaption>
+          </figure>
+
+          <h3 id="sampler-audition">Try other samples in a Sampler</h3>
+          <p>Swap the sound of a Sampler without dragging each candidate onto the Rack, even while the pattern plays.</p>
+          <ol>
+            <li>In the Channel Rack, click the <strong>selection arrow</strong> at the right end of the Sampler's row. You can also click the channel's name to open its Sampler window.</li>
+            <li>In the Browser, <strong>middle-click</strong> a sample, or right-click it and choose <strong>Send to selected sampler</strong>. Middle-click works in the <strong>Library</strong> tab (including <strong>Favourites</strong> and <strong>Recent</strong>) and in the <strong>Audio</strong> tab.<span class="result">The Sampler now plays that sample. The channel takes the sample's name; its root key, envelope, trim, cut group, level, pan and mixer routing stay as they were.</span></li>
+            <li>Play the pattern, then middle-click the next sample to compare. Each load is one undo step: <kbd>Ctrl</kbd> + <kbd>Z</kbd> returns to the previous sample.</li>
+          </ol>
+          <p>Which Sampler gets the sample: the one whose window is open, if any; otherwise the selected channel in the Channel Rack. No new channel is made. If the selected channel is not a Sampler (a synth or a plugin), or several channels are selected, nothing changes: the status line says why, and <strong>Send to selected sampler</strong> is greyed out with the reason in its tooltip. MIDI files are ignored. If you middle-click several samples quickly, the last one you clicked is loaded.</p>
+          <p>Auditioning does not fill your project with the samples you passed over: a sample that a middle-click brought in leaves the project as soon as you load the next one, unless something else plays it (another channel or an audio clip in the Playlist). The Browser's <strong>Audio</strong> tab therefore lists only the sample you kept. <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings the previous sample back.</p>
+
+          <h3>Stop an open hi-hat when the closed one hits</h3>
+          <p>On a real kit, closing the hi-hat silences the open ring. A <dfn>cut group</dfn> does the same between channels, and also stops long 808s from overlapping themselves.</p>
+          <ol>
+            <li>Open the open-hat channel, click its <strong>Functions</strong> tab and set <strong>Cut group</strong> to <strong>1</strong>.</li>
+            <li>Do the same on the closed-hat channel: <strong>Cut group</strong> <strong>1</strong>.</li>
+            <li>In the Rack, light step 1 on the open hat and step 3 on the closed hat, then play.<span class="result">The open hat's tail stops the moment the closed hat hits.</span></li>
+          </ol>
+
+          <h3>Play a sample up and down the keyboard</h3>
+          <p>The <dfn>root note</dfn> is the key that plays the sample at its recorded pitch; other keys pitch it up or down (an octave up plays twice as fast). Pitched library sounds set it for you. When the key of a sample is known (from its name, such as <em>Gmin</em>, or found by listening to a loop), the window says so beside the root note (<em>in G minor</em>) and marks the nearest such key on the keyboard with a small dot: click the key's name to make that key the root note. This works the same in a Sampler and in a Playlist clip's window.</p>
+          <p>Under <strong>Length</strong>, the <strong>Fades</strong> row has <strong>Fade in</strong> and <strong>Fade out</strong> as knobs: the same values as the corner handles of the waveform, tied to the start and the end of the sound, in a Sampler and in a Playlist clip's window alike. A Sampler also has an <strong>Envelope</strong> switch at the end of that row. Off, the sample plays as recorded. On, a row of knobs appears below: <strong>Delay</strong>, <strong>Attack</strong>, <strong>Hold</strong>, <strong>Decay</strong>, <strong>Sustain</strong> and <strong>Release</strong>, the same values as the graph on the <strong>Shape</strong> tab, shaping each note. The two are not the same thing: a fade sits at the end of the file, while Release starts when the note ends, so a sample that plays to its end before the note does still needs its fade out.</p>
+          <p><strong>Quick</strong> above the waveform does the common fixes in one click: <strong>Trim silence</strong> cuts the silence at both ends, <strong>No clicks</strong> adds short fades at both ends (click it again to remove them), <strong>Make it loud</strong> brings the sample to full level, <strong>Fit to …</strong> names the whole length nearest to the sample (a quarter or half beat, 1 or 2 beats, or a number of bars, such as <strong>Fit to 4 bars</strong>) and stretches it to exactly that at the song's tempo; click it again for its own length. When that fit cannot be done (it would run past the end of the song, or a clip's warp markers do not allow it), the button is dimmed and nothing is stretched: its tooltip, and the status line when you click it, say why. The fades themselves are the dots in the top corners of the waveform: drag them.</p>
+
+          <h3 id="sampler-loop">Hold a note to sustain a sound</h3>
+          <p>A pad, a string or a sung vowel recorded for a couple of seconds can last as long as the key is held: loop a steady part of it.</p>
+          <ol>
+            <li>Open the Sampler. In the <strong>Plays</strong> row under the waveform, click <strong>Loop</strong>.<span class="result">A green band covers the selected part, with a bar along the bottom of the waveform.</span></li>
+            <li>Drag the band's left and right edges to a steady part of the sound, after its attack. Drag the green bar to move the whole loop.</li>
+            <li>Hold a key on the window's keyboard.<span class="result">The sound plays its start, then repeats the green part until you let go, then releases.</span></li>
+            <li>Hear a click each time it repeats? Drag the green dot left of the band: the audio before the loop fades into its end (the <dfn>crossfade</dfn>, shown as <strong>Crossfade</strong> under the waveform).</li>
+          </ol>
+          <p><strong>Back and forth</strong> plays the green part forwards, then backwards, and so on: the seam needs no crossfade. <strong>Once</strong> plays the sound to its end again. A loop never ends on its own, so switch on the volume envelope (below) and set its <strong>Release</strong>, or the sound stops abruptly when the note ends.</p>
+
+          <h3 id="sampler-length">Fit a sample to the tempo</h3>
+          <p>Choose a <strong>Length</strong> under the waveform (1 or 2 beats, or 1, 2, 3, 4 or 8 bars) and the selected part lasts exactly that long at the project tempo; the menu shows how many seconds each length is at the current tempo. <strong>Keep its pitch</strong> appears beside it once a length is chosen: ticked, the sound is stretched in time at its own pitch, for a drum loop or a vocal phrase; unticked, it speeds up or slows down like tape, so its pitch moves too. <strong>As recorded</strong> plays it at its own speed again.</p>
+
+          <h3>Make notes control the tail</h3>
+          <p>By default a sample plays to its end, whatever the note length. Switch on the envelope when a short note should cut the sound short. It is on the <strong>Shape</strong> tab, in the <strong>Volume</strong> row.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-sampler-envelope.webp"><img src="images/plugin-sampler-envelope.webp" width="837" height="809" alt="Sampler Shape tab: the Quick sounds, the volume envelope's graph, and the Volume, Filter, Pitch and Pan rows." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 53.2%; --y: 57.4%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 59.6%; --y: 39.6%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Click <strong>Envelope</strong> in the <strong>Volume</strong> row to turn it on. Opening the tab alone changes nothing.</li>
+                <li>Drag the last point left to shorten the release. To soften the start instead, drag the first point right.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>In the Piano roll, draw a short and a long note for the same long sample.</li>
+            <li>Open the <strong>Shape</strong> tab and click <strong>Envelope</strong> in the <strong>Volume</strong> row.</li>
+            <li>Shorten <strong>Release</strong> and play.<span class="result">The short note now fades out early; the long one plays on.</span></li>
+          </ol>
+          <div class="note"><p>A Channel Rack step has no length, so it always holds the sound. For a short tail on steps, set <strong>Sustain</strong> to 0% so the decay ends the sound.</p></div>
+
+          <h3 id="sampler-mod">Filter the sound, bend its pitch, move it in the stereo field</h3>
+          <p>The <strong>Shape</strong> tab says what happens to the sound over each note. The quickest way in is a <strong>Quick</strong> sound at the top: <strong>Pluck</strong>, <strong>Swell</strong>, <strong>Punch</strong>, <strong>Vibrato</strong>, <strong>Wobble</strong>, <strong>Tremolo</strong> or <strong>Auto-pan</strong>. One click sets everything it needs; a second click takes it off again.</p>
+          <p>Below are four rows: <strong>Volume</strong>, <strong>Filter</strong>, <strong>Pitch</strong> and <strong>Pan</strong>. Each draws how it moves over one note (the dashed line is where the key goes up) and has two knobs: <strong>Move</strong>, how far it moves over the note (its envelope), and <strong>Wobble</strong>, how much it swings in time with the song (its LFO), at the <strong>Speed</strong> beside it; the small wave icon picks the wobble's shape. A knob at 0 changes nothing, and a dot lights on each row that changes the sound. Click a row to edit it in the big view above: drag the points of its envelope.</p>
+          <ul>
+            <li><strong>Filter</strong>: the big view shows the filter's curve. Pick <strong>Dark</strong> (low pass) to take the highs away, <strong>Thin</strong> (high pass) to take the lows away, <strong>Band</strong> to keep a band; click it again for no filter. Drag the dot left to darken, right to brighten, up for a resonant peak. <strong>Move</strong> opens the filter by up to 60 semitones at the start of each note (negative closes it): the classic plucked bass.</li>
+            <li><strong>Pitch</strong>: a short envelope with a few semitones of <strong>Move</strong> gives a kick its punch or a tom its drop; a little <strong>Wobble</strong> at 1/16 is vibrato.</li>
+            <li><strong>Pan</strong>: <strong>Wobble</strong> swings the sound from side to side, <strong>Move</strong> moves it over each note.</li>
+            <li><strong>Volume</strong>: <strong>Envelope</strong> turns the volume envelope on; <strong>Wobble</strong> is a tremolo.</li>
+          </ul>
+          <p><strong>Speed</strong> follows the tempo, from 4 bars to 1/32 per cycle, and each note starts the wobble from the beginning of its shape. The <strong>Vibrato</strong> quick sound waits a moment before it starts, so it comes in only on held notes.</p>
+        </section>
+
+        <section>
+          <h2 id="functions">What a channel does to its notes: Functions</h2>
+          <p>Every channel has <strong>Functions</strong>, whatever plays the sound: a Sampler, the Synth, Synkopa Instruments, a Music Box or a plugin. It changes the notes before the instrument hears them, so it works the same for all of them. Each card has a switch and a picture of what it does to the notes; <strong>Quick</strong> at the top sets up the common ones (<strong>Slide bass</strong>, <strong>Arp up</strong>, <strong>Echo 1/8</strong>, <strong>Shuffle</strong>; click again to undo). A Sampler has it as its <strong>Functions</strong> tab. An instrument with an interface of its own (the Synth, Hybrid, Synkopa Instruments, a Music Box, a plugin's settings window) has a <strong>gear</strong> in its title bar instead: click it for Functions, click it again for the instrument. A dot lights on the tab or the gear when something there is on.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/sampler-functions.webp"><img src="images/sampler-functions.webp" width="837" height="932" alt="Functions tab: Quick setups, the key range over a keyboard, and the cards One note at a time, Arpeggiator, Repeat notes, Swing and Stops other sounds." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 13.9%; --y: 13.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 50%; --y: 25%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 74.4%; --y: 32.9%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Quick</strong>: a slide bass, an arpeggio, an echo or a shuffle in one click.</li>
+                <li>Drag the ends of the bar for the keys the channel plays.</li>
+                <li>Each card has a switch and a picture of what it does to the notes.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <dl class="terms">
+            <dt>Keys</dt>
+            <dd>The lowest and highest key the channel plays: drag the ends of the bar over the keyboard. Notes outside are silent, which lets two channels split one keyboard (bass on the left, piano on the right). The keyboard at the bottom of the window dims the keys outside. <strong>All keys</strong> resets it.</dd>
+            <dt>One note at a time</dt>
+            <dd>Switched on, the channel plays one note at a time: a new note stops the one sounding. <strong>Glide</strong> then makes a note that starts while the previous one is still held slide from its pitch to the new one over that time, without restarting the sound (play legato, or overlap the notes in the Piano roll); a note after a gap starts at its own pitch. Glide works on the built-in instruments; a plugin decides that itself.</dd>
+            <dt>Stops other sounds</dt>
+            <dd>Samplers only: channels in the same group stop each other (see the hi-hat example above).</dd>
+            <dt>Arpeggiator</dt>
+            <dd>Switch it on, pick the order with the arrows, and hold a chord (or draw one in the Piano roll): its notes play one after another, lowest first: <strong>Up</strong>, <strong>Down</strong>, <strong>Up-down</strong> or <strong>Random</strong>, at <strong>Speed</strong> (1/16 = four notes per beat), over 1 to 4 <strong>Octaves</strong>. <strong>Gate</strong> sets how long each note sounds within its step.</dd>
+            <dt>Repeat notes</dt>
+            <dd>Repeats each note <strong>Times</strong> times, one repeat <strong>Every</strong> 1/8 (or another length), each repeat as loud as <strong>Fade</strong> of the one before. Unlike a delay effect, the repeats are new notes, so a filter envelope or a sample's attack plays on each.</dd>
+            <dt>Swing</dt>
+            <dd>Delays this channel's off-beat notes, on top of the pattern's swing: a hi-hat can shuffle while the kick stays straight.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2 id="slice-pattern">Chop a loop into playable slices</h2>
+          <p><dfn>Slicing</dfn> cuts a loop into pieces and puts each piece on its own key. Use it to rearrange a drum break or play a phrase back in a new order, at any tempo.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-sampler-slice.webp"><img src="images/plugin-sampler-slice.webp" width="837" height="718" alt="Slice tab: a sound cut into eight equal slices, one pad per slice, and the Put the slices in the pattern button." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 31.1%; --y: 17.9%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 20.5%; --y: 76.1%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Hits</strong> cuts at every hit (slide toward <strong>more</strong> to catch quieter ones); <strong>Beats</strong> at every beat of the song's tempo; <strong>Equal</strong> into even parts.</li>
+                <li><strong>Put the slices in the pattern</strong> writes one note per slice at its original time.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>Press <kbd>F4</kbd> for a new, empty pattern.</li>
+            <li>Click <strong>+ Channel → Browse Samples…</strong>, find a loop in the Browser's <strong>Library</strong>, then right-click it and choose <strong>Add as sampler channel</strong>.</li>
+            <li>Open the channel and its <strong>Slice</strong> tab.</li>
+            <li>Click <strong>Hits</strong> for a drum loop, <strong>Beats</strong> for a loop at the song's tempo, or <strong>Equal</strong> and a count for anything else.<span class="result">One pad per slice appears under the waveform; click a pad to hear it.</span></li>
+            <li>Click a slice to hear it. Drag a marker if a cut is in the wrong place; double-click to add or remove one.</li>
+            <li>Click <strong>Put the slices in the pattern</strong>.<span class="result">The Piano roll opens with one note per slice. Played in PAT, it sounds like the original loop.</span></li>
+            <li>Move notes to new times, or up and down to swap slices.<span class="result">The root key plays slice 1, the next key up slice 2, and so on.</span></li>
+          </ol>
+          <ul>
+            <li><strong>A cut starts late:</strong> drag its marker toward the start of the hit.</li>
+            <li><strong>The loop plays at the wrong speed:</strong> the notes are placed at the project tempo. Set the tempo to the loop's tempo (often in its name) before dumping, or quantize afterwards.</li>
+            <li><strong>Some keys are silent:</strong> keys outside the slices play nothing. <strong>Clear</strong> turns slicing off.</li>
+          </ul>
+          <p>Putting the slices in the pattern replaces this channel's notes in the current pattern; <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings them back. To turn a fill into the last repeat of a section, place the pattern on the Playlist and <a href="arrangement.html#make-unique">make that clip unique</a>.</p>
+        </section>
+
+        <section>
+          <h2 id="synthesizer" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#synth"></use></svg>Synthesizer</h2>
+          <p>The built-in synthesizer makes its sound from oscillators instead of recordings, so every part of the sound can be changed. Start from a preset: under <strong>+ Channel → Synthesizer</strong>, try <strong>808 Deep</strong> for a low single note, <strong>Pluck Glass</strong> for short melodies, or <strong>Pad Warm</strong> for held chords.</p>
+          <ul>
+            <li><strong>Browse presets:</strong> open the channel and click the preset name. Type to search by name, type or filter (for example <em>pad</em>, <em>bass mono</em> or <em>ladder</em>), or pick a category on the left. Click a preset or use <kbd>↑</kbd> / <kbd>↓</kbd> to load it. With <strong>Note preview</strong> enabled and playback stopped, you hear a short phrase suited to the sound, such as a held chord for a pad or a low riff for a bass. While a loop plays, you hear the preset on your own notes. Click ☆ to keep a preset under <strong>Favourites</strong>. <strong>Done</strong>, <kbd>Enter</kbd> or a double click closes the browser. The <strong>‹</strong> and <strong>›</strong> buttons beside the name step through every preset without opening it.</li>
+            <li><strong>Change the character quickly:</strong> turn the named <strong>Macros</strong> knobs. Each preset puts its main moves (brightness, growl, width) there.</li>
+          </ul>
+          <p>Once you turn a knob the name shows <strong>Custom sound</strong>: your version is saved with the project.</p>
+
+          <h3>Build a pluck from scratch</h3>
+          <p>This recipe shows what the three most important sections do. Choose <strong>Empty synth</strong>, open it, stay on the <strong>OSC</strong> tab, and loop a C4 note in the Piano roll while you change things.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-synth.webp"><img src="images/plugin-synth.webp" width="1215" height="1056" alt="Empty synth on the OSC tab, showing the oscillator, filter, and amp envelope controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 31.7%; --y: 22.1%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 8.4%; --y: 63.7%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 26.1%; --y: 85.8%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Oscillator</strong>: the raw tone. A saw is brighter and buzzier than a sine.</li>
+                <li><strong>Filter</strong>: removes the highs above <strong>Cutoff</strong>, so the sound gets darker.</li>
+                <li><strong>Amp envelope</strong>: how the volume rises and falls on each note.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>Set <strong>Oscillator 1</strong> to <strong>Saw</strong>.<span class="result">The tone gets bright and buzzy.</span></li>
+            <li>In <strong>Filter</strong>, choose <strong>LP 24</strong> and lower <strong>Cutoff</strong> toward 800 Hz.<span class="result">The buzz goes away. Raise <strong>Resonance</strong> a little to hear the cutoff point.</span></li>
+            <li>In <strong>Amp envelope</strong>, keep <strong>Attack</strong> short, set <strong>Decay</strong> near 200 ms and <strong>Sustain</strong> to 0%.<span class="result">Each note now plucks and dies away, even if you hold it.</span></li>
+          </ol>
+          <p>For a slow swell instead, try <strong>Attack</strong> 450 ms, <strong>Sustain</strong> 65% and <strong>Release</strong> 650 ms. <strong>Release</strong> is how long a note fades after you let go.</p>
+          <div class="plugin-audition" data-envelope-demo hidden>
+            <p>Hear a pluck and a swell on the same note. The pluck rises quickly and decays while the note is held. The swell takes longer to start and fades after the note is released.</p>
+            <div class="controls">
+              <button type="button" data-envelope-note="pluck">Play pluck</button>
+              <button type="button" data-envelope-note="swell">Play swell</button>
+              <button type="button" data-envelope-stop disabled>Stop</button>
+              <label>Envelope level <progress value="0" max="1"></progress></label>
+              <span role="status"></span>
+            </div>
+          </div>
+
+          <h3>Make the filter pulse with the beat</h3>
+          <p>An <dfn>LFO</dfn> is a slow wave that moves a knob for you. Routed to the filter, it makes the sound open and close in time with the song. Raise <strong>Sustain</strong> again first, so the note keeps sounding while held.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-synth-mod.webp"><img src="images/plugin-synth-mod.webp" width="1215" height="846" alt="Synthesizer MOD tab with LFO 1 in the first modulation row and Cutoff as its target." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 24.0%; --y: 62.5%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 54.5%; --y: 49.5%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Source <strong>LFO 1</strong>, target <strong>Cutoff</strong>, and drag the amount to the right. At zero nothing moves.</li>
+                <li>Give <strong>LFO 1</strong> a sine shape and a rate of <strong>1/4</strong>: one pulse per beat.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>Open the <strong>MOD</strong> tab.</li>
+            <li>In the first row of <strong>Modulation (source → target)</strong>, set the source to <strong>LFO 1</strong> and the target to <strong>Cutoff</strong>.</li>
+            <li>Drag the amount to the right.</li>
+            <li>Set <strong>LFO 1</strong>'s rate to <strong>1/4</strong> and hold C4.<span class="result">The buzz comes and goes once per beat.</span></li>
+          </ol>
+          <p>More to try: on <strong>OSC</strong>, set <strong>Unison</strong> to 3 and raise <strong>Detune</strong> and <strong>Width</strong> for a wide, thick sound. On <strong>FX</strong>, add <strong>Delay</strong> to repeat short notes or <strong>Reverb</strong> to give them a tail. The <strong>Chorus</strong> card has three types: <strong>Classic</strong>, <strong>Juno</strong> (the wide, liquid chorus of classic polysynth pads) and <strong>Ensemble</strong> (a shimmering string-machine chorus for strings and pads).</p>
+
+          <h3 id="synth-analog">Give a sound analog warmth</h3>
+          <p>Hardware synths sound alive because their filters saturate and no two voices are exactly alike. The synth models both. Type <em>analog</em> in the preset browser to list the presets built on it (for example <strong>Melodic Bass</strong>, <strong>Snarl Bass</strong>, <strong>Singing Lead</strong>, <strong>Silk Pad</strong>, <strong>House Stab</strong> or <strong>Fanfare Brass</strong>), or add the character to any sound.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-synth-analog.webp"><img src="images/plugin-synth-analog.webp" width="1215" height="575" alt="Synthesizer OSC tab with the Analog Pad preset: the filter set to Cascade, LP 24, a 160 Hz HPF, and the Analog card with Free phase, Drift and Variance." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 41.8%; --y: 6.2%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 41.0%; --y: 39.0%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 86.5%; --y: 70.5%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Filter model</strong>: Clean, Ladder, Cascade or Bite. The curve below shows what each one does.</li>
+                <li><strong>HPF</strong>: takes low end away after the filter. All the way down it is off.</li>
+                <li><strong>Analog</strong>: oscillator phase, <strong>Drift</strong> and <strong>Variance</strong>.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ol>
+            <li>In <strong>Filter</strong>, open the model menu next to the filter types and pick a model:
+              <ul>
+                <li><strong>Clean</strong>: transparent, the way the synth always sounded.</li>
+                <li><strong>Ladder</strong>: a transistor ladder. Warm and round, and loud signals saturate. Raising <strong>Resonance</strong> thins the bass, like on the classic hardware.</li>
+                <li><strong>Cascade</strong>: smoother and cleaner. Resonance keeps the bass, which suits pads, brass and chords.</li>
+                <li><strong>Bite</strong>: aggressive. The resonance screams and growls instead of whistling; <strong>Drive</strong> makes it bite harder.</li>
+              </ul>
+              <span class="result">With high <strong>Resonance</strong> every model can whistle on its own. <strong>Cutoff</strong> sets the pitch of that whistle.</span></li>
+            <li>In <strong>Analog</strong>, raise <strong>Drift</strong>.<span class="result">Each voice's pitch and brightness wander slowly, so held notes and chords breathe instead of standing still.</span></li>
+            <li>Raise <strong>Variance</strong> and play a chord.<span class="result">Each of the 16 voices is a little detuned, brighter or slower than the others, like the separate voice boards of a polyphonic analog synth. A voice always sounds the same, so an export sounds exactly like playback.</span></li>
+            <li>Set <strong>Phase</strong> to <strong>Free</strong>.<span class="result">The oscillators keep running between notes, so each note starts slightly differently. <strong>Reset</strong> starts every note the same way, which keeps a bass or an 808 punchy.</span></li>
+            <li>For pads and chords, raise <strong>HPF</strong> toward 100–200 Hz.<span class="result">The low end gets lighter, leaving room for the bass and kick.</span></li>
+          </ol>
+          <p>With four poles, <strong>Ladder</strong> and <strong>Cascade</strong> are already 12 dB down at the cutoff. Set to the same <strong>Cutoff</strong>, they sound darker than <strong>Clean</strong>, so turn the cutoff up after you switch. A new filter model, filter type or phase takes effect on the next note; notes already sounding keep theirs.</p>
+        </section>
+
+        <section>
+          <h2 id="glide">Make an 808 or a bass slide between notes</h2>
+          <p>Trap 808s and many bass lines bend from one note into the next instead of striking again. In <dfn>Legato</dfn> mode the synth plays one note at a time and slides when notes overlap.</p>
+          <ol>
+            <li>Load a preset from <strong>Synthesizer → 808</strong>, for example <strong>808 Glide</strong>. (Or set any synth's voice mode to <strong>Legato</strong>.)</li>
+            <li>Turn up <strong>Glide</strong>: it sets how long the slide takes.</li>
+            <li>In the Piano roll, draw two notes so the second starts before the first ends.<span class="result">The second note slides out of the first, like one note bending.</span></li>
+          </ol>
+          <p>Notes that don't overlap strike normally. In <strong>Mono</strong> mode every note glides from the previous one, overlapping or not.</p>
+        </section>
+
+        <section>
+          <h2 id="synkopa-instruments" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#piano"></use></svg>Synkopa Instruments</h2>
+          <p>Synkopa Instruments plays real recordings of acoustic and electric instruments from one channel. Use it when a part should sound played rather than synthesized. One channel plays one instrument; switch it at any time.</p>
+          <ol>
+            <li>Click <strong>+ Channel → Synkopa Instruments</strong>.<span class="result">A channel named <strong>Grand Piano</strong> appears.</span></li>
+            <li>Click its name, then click <strong>Instruments</strong>.<span class="result">Every instrument shows as a card.</span></li>
+            <li>Click a card.<span class="result">The channel plays that instrument at once, and the library stays open so you can try the next one.</span></li>
+            <li>If a card shows <strong>Download</strong> with a size, click it. The instrument is saved into your sample library for every project.</li>
+            <li>Double-click the card (or press <kbd>Esc</kbd>) to get back to the instrument's knobs.</li>
+          </ol>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-keys.webp"><img src="images/plugin-keys.webp" width="1323" height="797" alt="Synkopa Instruments library with the Grand Piano selected and download buttons for other kits." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 28.1%; --y: 25.6%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 56.8%; --y: 26.4%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Click a card to play it on this channel. Double-click it to open its controls.</li>
+                <li><strong>Download</strong> fetches an instrument once. Only <strong>Grand Piano</strong> ships with the app.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>On the instrument's controls, <strong>‹</strong> and <strong>›</strong> step to the previous or next instrument, so you can compare them over the same part. The filters above the cards narrow the list to <strong>Pianos</strong>, <strong>Electric pianos</strong>, <strong>Guitars</strong>, <strong>Strings</strong>, <strong>Winds</strong> or <strong>Mallets</strong>.</p>
+
+          <h3>Pick the instrument</h3>
+          <table class="windows">
+            <thead><tr><th>Instrument</th><th>Sound</th><th>Good for</th></tr></thead>
+            <tbody>
+              <tr><td><a href="#grand-piano">Grand Piano</a></td><td>Concert grand, full and bright</td><td>Ballads, chords, anything piano. No download.</td></tr>
+              <tr><td><a href="#upright-piano">Upright Piano</a></td><td>Felt and wood, intimate</td><td>Lo-fi, indie, close and soft parts</td></tr>
+              <tr><td><a href="#wurlitzer">Wurlitzer EP200</a></td><td>Reedy, barks when hit hard</td><td>Soul, pop and R&amp;B chords</td></tr>
+              <tr><td><a href="#cp80">Electric Grand CP80</a></td><td>Bright, glassy attack</td><td>80s ballads, cutting chords</td></tr>
+              <tr><td><a href="#pianet">Pianet T</a></td><td>Soft, woody, short</td><td>Gentle rhythmic chords</td></tr>
+              <tr><td><a href="#fm-piano">FM Electric Piano</a></td><td>Glassy, bell-like digital piano</td><td>80s ballads, R&amp;B and pop chords</td></tr>
+              <tr><td><a href="#string-section">String Section</a></td><td>Violins, violas and cellos together</td><td>Pads, swells, cinematic and pizzicato parts</td></tr>
+              <tr><td><a href="#solo-violin">Solo Violin</a></td><td>One violin with bow and vibrato</td><td>Melodies and fast runs</td></tr>
+              <tr><td><a href="#harp">Concert Harp</a></td><td>Plucked strings that ring on</td><td>Arpeggios and glissandi</td></tr>
+              <tr><td><a href="#flute">Flute</a></td><td>Breathy concert flute</td><td>Melodies, counter-lines, short stabs</td></tr>
+              <tr><td><a href="#hollow-body-guitar">Hollow Body Guitar</a></td><td>Clean, bright electric</td><td>Strummed chords, rhythm, lines</td></tr>
+              <tr><td><a href="#jazz-guitar">Jazz Club Guitar</a></td><td>Warm, round archtop</td><td>Jazz comping, mellow melodies</td></tr>
+              <tr><td><a href="#vibraphone">Vibraphone</a></td><td>Soft mallets, metallic tail</td><td>Jazz, lo-fi and chill chords</td></tr>
+              <tr><td><a href="#marimba">Marimba</a></td><td>Warm wooden bars, short and round</td><td>Plucked melodies, Afrobeats and pop hooks</td></tr>
+              <tr><td><a href="#glockenspiel">Glockenspiel</a></td><td>Bright steel bars, very high</td><td>Bell melodies and sparkle on top of a beat</td></tr>
+              <tr><td><a href="#tubular-bells">Tubular Bells</a></td><td>Dark orchestral chimes, long ring</td><td>Single dramatic notes and accents</td></tr>
+              <tr><td><a href="#kalimba">Kalimba</a></td><td>Plucked metal tines, soft and woody</td><td>Melodic hooks, arpeggios, lo-fi and Afrobeats</td></tr>
+            </tbody>
+          </table>
+
+          <h3>The knobs</h3>
+          <dl class="terms">
+            <dt>Tone</dt><dd>Darker (left) or brighter (right).</dd>
+            <dt>Width</dt><dd>Stereo width: 0% is mono, 100% as recorded. Dimmed on instruments recorded in mono.</dd>
+            <dt>Tune</dt><dd>Fine tuning in cents (100 cents = a semitone), to match a recording.</dd>
+            <dt>Attack</dt><dd>Fades every note in. Long values turn strings into swells.</dd>
+            <dt>Release</dt><dd>How long a note rings after the key comes up. Double-click, <kbd>Alt</kbd>-click or middle-click the knob to return to <strong>Auto</strong> and use each recording's natural fade.</dd>
+            <dt>Dynamics</dt><dd>How much hitting harder makes a note louder. The tone still changes with how hard you play.</dd>
+            <dt>Noise</dt><dd>Level of recorded release sounds (piano dampers, fingers leaving strings), where the instrument has them.</dd>
+          </dl>
+          <p>Many instruments have several recordings per key for different playing strengths (<dfn>velocity layers</dfn>), and some rotate between recordings so repeated notes don't sound identical (<dfn>round robins</dfn>). Double-click any knob (or <kbd>Alt</kbd>-click it, or click it with the middle button) to reset it; right-click it to <a href="automation.html">automate</a> it.</p>
+          <div class="note"><p><strong>The channel is silent?</strong> The instrument is not downloaded yet: its controls say <strong>Not downloaded</strong> and offer <strong>Download</strong>. Export also waits until every instrument the song uses is loaded, and refuses to start if one is missing, instead of rendering silence.</p></div>
+        </section>
+
+        <section>
+          <h2 id="grand-piano" class="plugin-title"><img class="plugin-icon library-art" src="images/library/grand-piano.webp" alt="" width="24" height="24" loading="lazy">Grand Piano</h2>
+          <p>A Yamaha C5 concert grand with four velocity layers and the sound of the dampers as you let go. Ships with the app.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-grand-piano.webp"><img src="images/instrument-grand-piano.webp" width="1323" height="797" alt="Grand Piano selected, with Sound, Envelope, and Playing controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 50.4%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: draw two C4 notes with velocities near 30% and 85%. The harder one is brighter, not just louder. Then play a detached phrase with <strong>Noise</strong> at 100% and at 0% to hear the dampers come and go.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="upright-piano" class="plugin-title"><img class="plugin-icon library-art" src="images/library/upright-piano.webp" alt="" width="24" height="24" loading="lazy">Upright Piano</h2>
+          <p>A felt-and-wood upright with three velocity layers and two round robins. Softer and closer than the grand.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-upright-piano.webp"><img src="images/instrument-upright-piano.webp" width="1323" height="797" alt="Upright Piano selected, showing the Tone, Width, Tune, and Dynamics controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 45.4%; --y: 87.6%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: eight C4 eighth notes at one velocity. Each strike sounds slightly different. Press <strong>‹</strong> to switch to the Grand Piano and compare the woodier attack.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="wurlitzer" class="plugin-title"><img class="plugin-icon library-art" src="images/library/wurlitzer.webp" alt="" width="24" height="24" loading="lazy">Wurlitzer EP200</h2>
+          <p>A reed electric piano that gets raspier the harder you play.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-wurlitzer.webp"><img src="images/instrument-wurlitzer.webp" width="1323" height="797" alt="Wurlitzer EP200 selected, showing its sound controls with Width dimmed for mono recordings." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 4.4%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: repeat C4–E4–G4, alternating soft and accented notes, and listen for the bark on the accents. Lower <strong>Tone</strong> to tame the edge.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="cp80" class="plugin-title"><img class="plugin-icon library-art" src="images/library/cp80.webp" alt="" width="24" height="24" loading="lazy">Electric Grand CP80</h2>
+          <p>Yamaha's stringed electric grand: a bright, glassy attack that cuts through a mix.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-cp80.webp"><img src="images/instrument-cp80.webp" width="1323" height="797" alt="Electric Grand CP80 selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 4.4%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: play C3–G3–E4, then the same chord on the Wurlitzer, and compare glass against reed. Lower <strong>Tone</strong> to soften the CP80's attack.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="pianet" class="plugin-title"><img class="plugin-icon library-art" src="images/library/pianet.webp" alt="" width="24" height="24" loading="lazy">Pianet T</h2>
+          <p>A plucked-reed electric piano: soft, woody and short.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-pianet.webp"><img src="images/instrument-pianet.webp" width="1323" height="797" alt="Pianet T selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 27.1%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: hold C4–E4–G4 and hear it fade on its own. With <strong>Attack</strong> at zero you hear a tiny pluck; raise it and the same chord fades in.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="fm-piano" class="plugin-title"><img class="plugin-icon library-art" src="images/library/fm-piano.webp" alt="" width="24" height="24" loading="lazy">FM Electric Piano</h2>
+          <p>A Yamaha TX81Z FM electric piano in three dynamics: the glassy, bell-like piano of 80s ballads and R&amp;B. It is recorded in mono, so <strong>Width</strong> is dimmed; place it with <strong>Pan</strong>.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-fm-piano.webp"><img src="images/instrument-fm-piano.webp" width="1323" height="797" alt="FM Electric Piano selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 43.2%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: play a chord softly, then hard. The attack turns from round to glassy. Turn <strong>Dynamics</strong> down to keep the bright attack at every velocity.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="string-section" class="plugin-title"><img class="plugin-icon library-art" src="images/library/strings.webp" alt="" width="24" height="24" loading="lazy">String Section</h2>
+          <p>Violins, violas and cellos playing together. Its <dfn>articulations</dfn> (playing styles) are buttons above the knobs: <strong>Sustain</strong> holds the bow, <strong>Tremolo</strong> repeats fast bow strokes, <strong>Pizzicato</strong> plucks, <strong>Spiccato</strong> bounces the bow for short notes.</p>
+          <p>It starts on <strong>Auto</strong>: drawn notes shorter than about 130 ms play spiccato, longer ones sustain, and notes played live sustain. To switch articulation inside a part, put a note on one of the tinted <dfn>keyswitch</dfn> keys (C1–D♯1) just before the phrase. A keyswitch changes the style instead of sounding; hover over an articulation button to see its key.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-string-section.webp"><img src="images/instrument-string-section.webp" width="1323" height="797" alt="String Section selected, with Auto, Sustain, Tremolo, Pizzicato, and Spiccato controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 13.4%; --y: 57.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: at 120 BPM, alternate eighth and sixteenth notes on C4 with <strong>Auto</strong> selected. The short ones play spiccato. Hold C4 on a keyboard to hear sustain.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>A held string note lasts as long as its recording (a few seconds), not as long as the note.</p>
+        </section>
+
+        <section>
+          <h2 id="solo-violin" class="plugin-title"><img class="plugin-icon library-art" src="images/library/solo-violin.webp" alt="" width="24" height="24" loading="lazy">Solo Violin</h2>
+          <p>One violin with audible bow and vibrato, for melodies and fast runs. Same articulations and keyswitches as the String Section, with <strong>Arco</strong> (bowed) in place of Sustain.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-solo-violin.webp"><img src="images/instrument-solo-violin.webp" width="1323" height="797" alt="Solo Violin selected, with Arco, Tremolo, Pizzicato, and Spiccato controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 6.1%; --y: 87.6%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: a long note followed by two short ones, first on <strong>Arco</strong>, then on <strong>Pizzicato</strong>. The attack changes completely.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="harp" class="plugin-title"><img class="plugin-icon library-art" src="images/library/harp.webp" alt="" width="24" height="24" loading="lazy">Concert Harp</h2>
+          <p>A plucked harp whose strings keep ringing after a short note ends.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-harp.webp"><img src="images/instrument-harp.webp" width="1323" height="797" alt="Concert Harp selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 45.4%; --y: 87.6%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: very short notes C4, E4, G4, C5 in a row. The tails still overlap into a chord. Space the notes out to hear each pluck decay.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="flute" class="plugin-title"><img class="plugin-icon library-art" src="images/library/flute.webp" alt="" width="24" height="24" loading="lazy">Flute</h2>
+          <p>A concert flute with three articulations: <strong>Sustain</strong> (a straight tone), <strong>Vibrato</strong> and <strong>Staccato</strong>. On <strong>Auto</strong>, a note shorter than 0.13 s plays staccato and a longer one plays the straight sustain. A held note lasts as long as its recording, a few seconds. Write it as one line at a time: several <strong>Vibrato</strong> notes together waver against each other.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-flute.webp"><img src="images/instrument-flute.webp" width="1323" height="797" alt="Flute selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 13.0%; --y: 55.5%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: write a melody of quarter notes with a few sixteenths between them and leave <strong>Auto</strong> on. The short notes come out tongued, the long ones held. Then pick <strong>Vibrato</strong> for a slow tune.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="hollow-body-guitar" class="plugin-title"><img class="plugin-icon library-art" src="images/library/hollow-body-guitar.webp" alt="" width="24" height="24" loading="lazy">Hollow Body Guitar</h2>
+          <p>A clean Gretsch hollow body for strummed chords, rhythm and picked lines. Like a real guitar, each note goes to one of six strings, and a new note on a string stops the one ringing there, so repeated strums don't pile up.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-hollow-body-guitar.webp"><img src="images/instrument-hollow-body-guitar.webp" width="1323" height="797" alt="Hollow Body Guitar selected, showing Sustain and Staccato." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 18.7%; --y: 57.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: select <strong>Sustain</strong> and write a C chord as C3–E3–G3–C4–E4. Select it and choose <strong>Tools → Strum</strong> in the Piano roll to spread the starts a little. Compare with the unstrummed chord.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>Both guitars have <strong>Sustain</strong> (keyswitch C2) and <strong>Staccato</strong> (C♯2). On <strong>Auto</strong>, drawn notes shorter than about 150 ms play staccato.</p>
+        </section>
+
+        <section>
+          <h2 id="jazz-guitar" class="plugin-title"><img class="plugin-icon library-art" src="images/library/jazz-guitar.webp" alt="" width="24" height="24" loading="lazy">Jazz Club Guitar</h2>
+          <p>A warm, round Höfner archtop for jazz comping and mellow melodies.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-jazz-guitar.webp"><img src="images/instrument-jazz-guitar.webp" width="1323" height="797" alt="Jazz Club Guitar selected, showing Sustain and Staccato." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 25.5%; --y: 57.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: loop a short offbeat chord and switch between <strong>Sustain</strong> and <strong>Staccato</strong>. Staccato leaves a tight gap before the next chord.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="vibraphone" class="plugin-title"><img class="plugin-icon library-art" src="images/library/vibraphone.webp" alt="" width="24" height="24" loading="lazy">Vibraphone</h2>
+          <p>A soft-mallet vibraphone recorded with the motor off, in two dynamics.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-vibraphone.webp"><img src="images/instrument-vibraphone.webp" width="1323" height="797" alt="Vibraphone selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 34.0%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: a soft C4 then a hard one, to compare the mallet strikes. Play a chord with a short <strong>Release</strong>, then double-click the knob for <strong>Auto</strong> and hear the long metallic tail return.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="marimba" class="plugin-title"><img class="plugin-icon library-art" src="images/library/marimba.webp" alt="" width="24" height="24" loading="lazy">Marimba</h2>
+          <p>A concert marimba in three dynamics: warm wooden bars with a round, short tone that dies away by itself.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-marimba.webp"><img src="images/instrument-marimba.webp" width="1323" height="797" alt="Marimba selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 4.4%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: play a melody around C4, then the same an octave lower. The low bars are rounder and ring longer. Raise <strong>Tone</strong> for more mallet click.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="glockenspiel" class="plugin-title"><img class="plugin-icon library-art" src="images/library/glockenspiel.webp" alt="" width="24" height="24" loading="lazy">Glockenspiel</h2>
+          <p>An orchestral glockenspiel in three dynamics. It sounds from F5 to C8: the keys below are dimmed on the keyboard and play the lowest bar pitched down.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-glockenspiel.webp"><img src="images/instrument-glockenspiel.webp" width="1323" height="797" alt="Glockenspiel selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 4.4%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: double a melody two octaves up on the glockenspiel and keep its <strong>Volume</strong> low. Turn <strong>Tone</strong> left if the hard hits get piercing.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="tubular-bells" class="plugin-title"><img class="plugin-icon library-art" src="images/library/tubular-bells.webp" alt="" width="24" height="24" loading="lazy">Tubular Bells</h2>
+          <p>Orchestral chimes in two dynamics. A bell rings for many seconds and its overtones are not those of a string, so chords sound sour: play it one note at a time. Letting a key go damps the bell over about a second and a half.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-tubular-bells.webp"><img src="images/instrument-tubular-bells.webp" width="1323" height="797" alt="Tubular Bells selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 34.0%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: hit one low note on the first beat of every fourth bar. Shorten <strong>Release</strong> to damp it sooner, or hold the note to let it ring.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="kalimba" class="plugin-title"><img class="plugin-icon library-art" src="images/library/kalimba.webp" alt="" width="24" height="24" loading="lazy">Kalimba</h2>
+          <p>A Tanzanian kalimba (thumb piano): every tine recorded once and brought onto its key, so it plays in tune with the rest of the song.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/instrument-kalimba.webp"><img src="images/instrument-kalimba.webp" width="1323" height="797" alt="Kalimba selected in Synkopa Instruments." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 43.2%; --y: 67.0%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Try it: play a quick arpeggio in the middle of the keyboard. The high tines are thin and short; add a delay on the channel's mixer insert to carry a top line.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2 id="music-box" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#synth"></use></svg>Music Box</h2>
+          <p>A cylinder music box for intros, lullabies and delicate bell-like melodies. Its sound is calculated from a plucked steel tine, the pin's tick and the wooden box, so there is nothing to download. Add it with <strong>+ Channel → Music Box</strong> and write in the upper octaves, where music boxes sound best.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-music-box.webp"><img src="images/plugin-music-box.webp" width="945" height="292" alt="Music Box controls for release, ring, brightness, body, mechanical tick, and spread." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 13.4%; --y: 63.4%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 39.8%; --y: 63.4%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 5.5%; --y: 63.4%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li><strong>Ring</strong>: how long notes ring while held. Low for a dry, plucky box; high for long overlapping notes.</li>
+                <li><strong>Mechanical</strong>: the pin's tick at the start of each note. 0% for a pure bell.</li>
+                <li><strong>Release</strong>: how long a note fades after you let go.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>More real:</strong> raise <strong>Mechanical</strong> and <strong>Body</strong> (the wooden box's resonance).</li>
+            <li><strong>Cleaner, more bell-like:</strong> lower them and raise <strong>Brightness</strong>.</li>
+            <li><strong>Wider:</strong> raise <strong>Spread</strong> to fan low and high notes across the speakers.</li>
+          </ul>
+          <p>Harder notes sound brighter, not just louder, so varying velocity in the Piano roll makes it feel mechanical and real.</p>
+        </section>
+
+        <section>
+          <h2 id="hybrid" class="plugin-title"><svg class="plugin-icon" aria-hidden="true" width="24" height="24"><use href="images/plugin-icons.svg#synth"></use></svg>Hybrid</h2>
+          <p>Hybrid plays the recordings of a <a href="#synkopa-instruments">Synkopa Instruments</a> instrument and the <a href="#synthesizer">Synthesizer</a>'s oscillators together, as one sound. Both go through the same filter, envelope and effects, so a kalimba can ring through a delay, a piano can wobble like an old tape, and a flute can sit over a soft pad. Add it with <strong>+ Channel → Hybrid</strong> and pick a preset from <strong>Bells</strong>, <strong>Keys</strong>, <strong>Plucks</strong>, <strong>Flutes</strong> or <strong>Pads</strong>.</p>
+          <figure class="plugin-shot annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/plugin-hybrid.webp"><img src="images/plugin-hybrid.webp" width="1215" height="1143" alt="Hybrid window with the Glass Bell preset: the sample layer strip above the synth's oscillators, filter and envelope." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 16.1%; --y: 6.3%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 19.1%; --y: 22.2%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 71.0%; --y: 22.2%" aria-hidden="true">3</span>
+              <span class="shot-pin" style="--x: 95.7%; --y: 22.2%" aria-hidden="true">4</span>
+              <span class="shot-pin" style="--x: 11.0%; --y: 13.7%" aria-hidden="true">5</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>The preset. Click the name to browse them all; <strong>‹</strong> and <strong>›</strong> step through. A preset brings its own instrument.</li>
+                <li><strong>Sample layer</strong>: the instrument whose recordings play. Pick another one to keep the sound's shape and change what it is made of.</li>
+                <li><strong>Level</strong>, <strong>Coarse</strong> and <strong>Fine</strong>: how loud the recordings are and how they are tuned against the oscillators. <strong>Start</strong> skips the beginning of each recording, its attack.</li>
+                <li><strong>Osc fade</strong>: the oscillators fade in over this time, so the recording's attack is heard first. Raise it if the synth seems to arrive before the instrument.</li>
+                <li>Macro 1 opens the filter and Macro 2 brings in more of the oscillator, in every preset.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>Everything below the strip is the Synthesizer: its two oscillators, filter, envelopes, modulation and effects work as they do there, and they shape the recordings too.</p>
+          <ul>
+            <li><strong>Download:</strong> only the Grand Piano ships with the app. When a preset uses another instrument, the strip shows <strong>Download</strong> with its size; until it is downloaded only the oscillators sound.</li>
+            <li><strong>Only the instrument, shaped:</strong> turn the <strong>Level</strong> of both oscillators, <strong>Sub</strong> and <strong>Noise</strong> to 0. The filter, envelope and effects then work on the recordings alone.</li>
+            <li><strong>Pads:</strong> a recording ends after a few seconds; the oscillators hold the chord after it.</li>
+            <li><strong>Glides and vibrato</strong> move the recordings together with the oscillators.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="plugins">Use a VST3 instrument you own</h2>
+          <p>Open <strong>File → Settings… → Plugins → Find installed plugins</strong>. Instruments appear in the Channel Rack and effects in the mixer. For a nonstandard VST3 location, expand <strong>VST3 search folders → Add folder…</strong>. Adding or removing a folder refreshes the list. Removing a folder leaves its files on disk. Linux LV2 effects use the system LV2 search path.</p>
+          <p>Search by name, vendor, format or category. Instruments and effects are listed separately.</p>
+          <p>Each plugin has the same icon in Settings, <strong>+ Channel</strong>, the Channel Rack, the effect picker and the mixer. The shape says what it is: a <strong>circle</strong> is an instrument and a <strong>square</strong> is an effect. Synkopa's own instruments and effects use colour artwork. Other makers' plugins use a thin grey outline with a symbol for their kind (synth, sampler, EQ, delay, reverb…), taken from the category the plugin reports. To show plugin initials instead (EB for EchoBoy), open <strong>File → Settings… → Look → Plugin icons</strong> and choose <strong>Initials</strong>. Samples have no outline, so a sample never looks like a plugin. A Channel Rack row shows what it plays when its name says so (Kick, Lead), and its instrument's icon otherwise. If a VST3 plugin includes a picture of its interface, the effect picker shows it in the side panel when you select that plugin.</p>
+          <figure><a class="shot" href="images/settings-plugins.webp"><img src="images/settings-plugins.webp" width="1360" height="947" alt="Plugins settings with searchable instruments and effects." loading="lazy"></a></figure>
+          <p>Synkopa lists each VST3 instrument it finds in the standard or custom VST3 folders directly under <strong>Plugin instruments (VST3)</strong> in <strong>+ Channel</strong>. Scroll the menu if the list extends below the window.</p>
+          <ul>
+            <li><strong>Just installed one?</strong> Click <strong>Rescan plugins</strong> at the end of that list.</li>
+            <li><strong>No VST3 instruments found:</strong> install a VST3 instrument in a standard folder or add its folder in Plugins settings, then rescan.</li>
+          </ul>
+          <p>Click the plugin channel’s name. On macOS this opens Synkopa’s parameter list. On Windows and Linux, a plugin with a compatible editor opens its own window first; click the gear in its header for the parameter list. The project saves the plugin’s settings. Right-click a parameter to <a href="automation.html#plugin-instruments">automate it on the playlist</a> or <a href="midi.html#midi-learn">link it to a hardware knob</a>. For effect plugins, see the <a href="plugins.html">Plugin guide</a>.</p>
+          <h3 id="plugin-window-header">The plugin window's header</h3>
+          <p>Synkopa's header above the plugin carries the channel's controls, as FL Studio's plugin wrapper does, so you can mix the instrument without leaving its window. Right of the name:</p>
+          <ul>
+            <li><strong>LED</strong>: lit while the channel plays. Click it to mute or unmute the channel; right-click (or <kbd>Ctrl</kbd> + click) to solo it, as in the Channel Rack.</li>
+            <li><strong>PAN</strong> and <strong>VOL</strong>: drag up or down (hold <kbd>Shift</kbd> for fine steps), turn the mouse wheel, or <kbd>Alt</kbd> + click (or middle-click) to reset. A whole drag is one undo step. With automation the knobs show the automated value, and they follow undo and edits made elsewhere.</li>
+            <li><strong>Mixer box</strong>: the mixer insert the channel plays into (a number, <strong>M</strong> for the master, <strong>—</strong> for "like the clip's track"). Drag it up or down or turn the wheel to step through the inserts; click it for the list of inserts (it opens in the main window, beside the plugin window); double-click it to show that insert in the mixer, or to give the channel a free insert of its own when it has none.</li>
+          </ul>
+          <p>An effect plugin's window has its <strong>MIX</strong> (dry/wet) knob there instead. On a narrow plugin window the knobs drop their labels; on a very narrow one the controls make room for the name.</p>
+          <p>The <strong>gear</strong> switches the window to Synkopa's settings for the channel (its parameters, keyboard and routing) in the same place and width; the plugin window hides meanwhile. <strong>Plugin</strong> in the settings window's header switches back, to where the settings window is. Closing either one closes the channel's window. A plugin without a window of its own opens the settings window only.</p>
+          <p>A VST3 effect in a mixer insert opens its own window the same way when you click it. The <strong>gear</strong> in that window's header switches to Synkopa's window for the effect, with the plugin's parameter list: right-click a parameter there to automate it or link a MIDI controller. The plugin's window closes meanwhile, because it would cover Synkopa's window; <strong>Show plugin window</strong> at the top of the parameter list opens it again.</p>
+          <h3 id="plugin-window-keys">Play and use shortcuts while a plugin window is in front</h3>
+          <p>Clicking a knob in a plugin's window gives that window the keyboard, but Synkopa still answers its own keys there first, as FL Studio's plugin wrapper does: with the <a href="midi.html#typing-piano">typing piano</a> on (<kbd>Ctrl</kbd> + <kbd>T</kbd>) the letter rows play the selected channel and <kbd>Page Up</kbd> / <kbd>Page Down</kbd> change the octave; <kbd>Space</kbd> plays or stops; <kbd>Ctrl</kbd> + <kbd>T</kbd>, <kbd>Ctrl</kbd> + <kbd>H</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd> and <kbd>F5</kbd>, <kbd>F6</kbd>, <kbd>F7</kbd>, <kbd>F9</kbd> work as in the main window. Every other key, including <kbd>Ctrl</kbd> + <kbd>Z</kbd> (the plugin's own undo), arrows, <kbd>Enter</kbd> and <kbd>Esc</kbd>, goes to the plugin. A note you hold when you click another window stops then.</p>
+          <p>For a plugin with text fields (a preset name, a search box) or keys of its own, click the <strong>keyboard button</strong> in its window's header, left of the pin. While it is lit every key goes to the plugin and none to Synkopa; the status bar says which way the keys go. Synkopa remembers the choice for that plugin and opens its next window the same way. This works on Windows; on Linux, keys in a plugin window still go to the plugin only.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

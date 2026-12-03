@@ -1,0 +1,249 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+    # this session cannot push tags; a push to main with [release] in the commit message publishes v<app version> (tauri-action creates the tag)
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # SignPath reads the unsigned build from this run's artifacts
+  actions: read
+  # the release thanks read the issues closed since the previous release (scripts/release-thanks.mjs)
+  issues: read
+
+jobs:
+  build:
+    # pushes to main publish only when the commit says so (this session cannot push tags)
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[release]')
+    strategy:
+      fail-fast: false
+      # both jobs add their platform to the same latest.json (the updater manifest): one at a time, or one overwrites the other
+      max-parallel: 1
+      # One installer per kind of system people download (docs/releasing.md). No MSI: the
+      # NSIS setup.exe is the same app, and it is the one the updater installs.
+      matrix:
+        include:
+          - os: windows-latest
+            features: asio
+            bundles: nsis
+          # the oldest Ubuntu LTS still supported: a binary only runs where glibc and libstdc++ are
+          # at least as new as the build system's (24.04's need glibc 2.38: Ubuntu 22.04, Debian 12
+          # and the AppImage catalog could not start Synkopa). ONNX Runtime is loaded at run time on
+          # Linux from Microsoft's build (glibc 2.27), see scripts/fetch-onnxruntime.mjs.
+          - os: ubuntu-22.04
+            features: ""
+            bundles: deb,rpm,appimage
+          # Apple Silicon, macOS 13.4+ (ONNX Runtime's prebuilt library needs it). Ad-hoc signed, not
+          # notarized: the first start needs System Settings → Privacy & Security → Open Anyway.
+          - os: macos-latest
+            features: ""
+            bundles: app,dmg
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "13.4"
+      # Windows builds are Authenticode-signed through SignPath once the repository variable
+      # SIGNPATH_ORGANIZATION_ID is set (docs/code-signing.md); until then they are published unsigned.
+      SIGNPATH: ${{ startsWith(matrix.os, 'windows') && vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: App version
+        id: version
+        shell: bash
+        run: echo "version=$(node -p "require('./app/tauri.conf.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libjack-jackd2-dev libdbus-1-dev libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev patchelf
+      - name: LLVM for the ASIO bindings
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files\LLVM\bin\libclang.dll")) { choco install llvm -y --no-progress }
+          echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: ui/pnpm-lock.yaml }
+      - run: pnpm --dir ui install --frozen-lockfile
+      # downloads the originals and cuts them to what the app plays (needs cargo, set up above)
+      - name: Synkopa Keys piano (bundled into the installer)
+        run: node scripts/fetch-keys.mjs
+      - name: Synkopa Demo Synth (VST3 instrument bundled into the installer)
+        run: node scripts/build-demo-synth.mjs
+      - name: ONNX Runtime (Linux; loaded at run time, bundled into the packages)
+        if: runner.os == 'Linux'
+        run: node scripts/fetch-onnxruntime.mjs
+      # fail before publishing anything that would not start on the oldest supported systems
+      - name: Linux binaries run on glibc 2.35 (Ubuntu 22.04, Debian 12)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cargo build --release -p wave-app
+          need=$(objdump -T target/release/wave-app | grep -o 'GLIBC_[0-9.]*' | sort -V -u | tail -1)
+          echo "wave-app needs $need"
+          newest=$(printf '%s\n%s\n' "$need" GLIBC_2.35 | sort -V | tail -1)
+          [ "$newest" = "GLIBC_2.35" ] || { echo "::error::wave-app needs $need, newer than Ubuntu 22.04's glibc 2.35"; exit 1; }
+      # The release notes are the CHANGELOG.md section of this version (fails when it is missing). They
+      # become the release body and the "notes" the in-app updater shows; see docs/releasing.md.
+      # The app shows only what is above the rule; the install tips under it stay on the release page.
+      - name: Release notes from CHANGELOG.md
+        id: notes
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node scripts/changelog-section.mjs > release-body.md
+          # a "Thanks" section below the changelog: who committed since the previous release and who reported
+          # the issues it closed. Optional: a failed lookup only leaves the section out (see docs/releasing.md).
+          thanks=$(node scripts/release-thanks.mjs) || thanks=""
+          if [ -n "$thanks" ]; then printf '\n%s\n' "$thanks" >> release-body.md; fi
+          cat >> release-body.md <<'TIPS_EOF'
+
+          ---
+          Synkopa (formerly WAVE): a fast, FL-Studio-style DAW. Website and audio examples: https://miskibin.github.io/synkopa/
+          **Which file to download:** the Windows `-setup.exe`, the macOS `.dmg` or a Linux `.AppImage` / `.deb` / `.rpm`. Files starting with `updater-`, the `.app.tar.gz`, the `.sig` files and `latest.json` are what installed copies download when they update themselves; you do not need them.
+          * The Windows installer is built **with ASIO** (Settings → Audio → ASIO) and includes the Synkopa Keys piano.
+          * Windows: there is no `.msi` any more. If you installed it from an `.msi`, uninstall it and install `Synkopa_…_x64-setup.exe` once; updates then arrive by themselves.
+          * Linux: `.AppImage` (any distribution), `.deb` (Ubuntu, Debian, Mint) or `.rpm` (Fedora, openSUSE).
+          * macOS (Apple Silicon, 13.4 or newer): the `.dmg`. It is not notarized yet: the first time, open it, then System Settings → Privacy & Security → Open Anyway. VST3 plugins need an Apple Silicon or Universal build.
+          * The interface is English by default; Polish is in Settings.
+          * The `synkopa` command line works after the first start (open a new terminal): `synkopa status`, `synkopa context` (the old `wave` name still works), see docs/cli.md.
+          * VST3 effects: Add effect → VST3… (the first scan may take a while).
+          * [Code signing policy](https://github.com/miskibin/synkopa/blob/main/CODE_SIGNING_POLICY.md)
+          TIPS_EOF
+          { echo 'body<<BODY_EOF'; cat release-body.md; echo 'BODY_EOF'; } >> "$GITHUB_OUTPUT"
+      - uses: tauri-apps/tauri-action@v0
+        if: env.SIGNPATH != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # signs the installers for the in-app updater (the public half is plugins.updater.pubkey in tauri.conf.json)
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: app
+          # tauri.release.conf.json turns on the signed updater artifacts (a plain `tauri build` needs no key)
+          args: ${{ format('--config tauri.release.conf.json --bundles {0} {1}', matrix.bundles, matrix.features != '' && format('--features {0}', matrix.features) || '') }}
+          includeUpdaterJson: true
+          updaterJsonPreferNsis: true
+          tagName: v__VERSION__
+          releaseName: "Synkopa v__VERSION__"
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: false
+          prerelease: false
+
+      # Windows with SignPath (docs/code-signing.md). The app is signed before it goes into the
+      # installer, then the installer itself; each signing request waits for an approver in SignPath.
+      # The updater's minisign signature is made last, over the Authenticode-signed installer.
+      - name: "Windows: build the app"
+        if: env.SIGNPATH == 'true'
+        working-directory: app
+        run: npx --yes @tauri-apps/cli@2 build --ci --no-bundle --config tauri.release.conf.json --features ${{ matrix.features }}
+      - name: "Windows: upload the app for signing"
+        id: unsigned-app
+        if: env.SIGNPATH == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-app
+          path: target/release/wave-app.exe
+          if-no-files-found: error
+          retention-days: 7
+      - name: "Windows: sign the app (approve it in SignPath)"
+        if: env.SIGNPATH == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: synkopa
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: app
+          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
+          wait-for-completion: true
+          # time for an approver to click Approve; both waits and the build must fit in the 6 h job limit
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: signed-app
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+      - name: "Windows: build the installer around the signed app"
+        if: env.SIGNPATH == 'true'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          Copy-Item signed-app/wave-app.exe target/release/wave-app.exe -Force
+          # --no-binary-patching: the bundler would otherwise write the bundle type into the exe
+          # before packing it, breaking the SignPath signature of the app people install (the
+          # updater then reads the plain windows-x86_64 entry, which latest.json carries too)
+          Push-Location app
+          npx --yes @tauri-apps/cli@2 bundle --ci --no-binary-patching --bundles nsis --config tauri.release.conf.json --features ${{ matrix.features }}
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          $setup = "target/release/bundle/nsis/Synkopa_${{ steps.version.outputs.version }}_x64-setup.exe"
+          if (-not (Test-Path $setup)) { Write-Error "$setup was not built"; exit 1 }
+      - name: "Windows: upload the installer for signing"
+        id: unsigned-installer
+        if: env.SIGNPATH == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installer
+          path: target/release/bundle/nsis/Synkopa_${{ steps.version.outputs.version }}_x64-setup.exe
+          if-no-files-found: error
+          retention-days: 7
+      - name: "Windows: sign the installer (approve it in SignPath)"
+        if: env.SIGNPATH == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: synkopa
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: signed-installer
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+      - name: "Windows: check the signatures and sign for the updater"
+        if: env.SIGNPATH == 'true'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          $name = "Synkopa_${{ steps.version.outputs.version }}_x64-setup.exe"
+          New-Item -ItemType Directory -Force publish | Out-Null
+          Copy-Item "signed-installer/$name" "publish/$name" -Force
+          foreach ($f in @("publish/$name", "target/release/wave-app.exe")) {
+            $sig = Get-AuthenticodeSignature $f
+            if ($sig.Status -ne 'Valid') { Write-Error "$f is not validly signed: $($sig.Status) $($sig.StatusMessage)"; exit 1 }
+            Write-Host "$f signed by $($sig.SignerCertificate.Subject)"
+          }
+          npx --yes @tauri-apps/cli@2 signer sign -k "$env:TAURI_SIGNING_PRIVATE_KEY" -p "$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD" "publish/$name"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: "Windows: publish"
+        if: env.SIGNPATH == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/release-admin.mjs publish-windows "v${{ steps.version.outputs.version }}" "publish/Synkopa_${{ steps.version.outputs.version }}_x64-setup.exe" release-body.md
+
+  # Installed copies update from their own copy of each installer (the same signed file under an
+  # `updater-` name), so a download count says whether a person or the updater fetched it.
+  # Runs after every platform has added itself to latest.json; see docs/releasing.md.
+  updater-assets:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Updater copies and latest.json
+        run: node scripts/release-admin.mjs updater-copies "v$(node -p "require('./app/tauri.conf.json').version")"

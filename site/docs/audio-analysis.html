@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the tempo, key and chords of a recording, turn a melody into notes and split a song into stems in Synkopa.">
+  <title>Analyze and extract from audio · Synkopa Docs</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Synkopa <span>Docs</span></a>
+    <button type="button" class="search" data-search hidden aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+      Search <kbd data-search-key>Ctrl K</kbd>
+    </button>
+    <nav class="toplinks" aria-label="Synkopa">
+      <a href="https://miskibin.github.io/synkopa/">Website<svg class="i sm" aria-hidden="true"><use href="images/ui-icons.svg#external"/></svg></a>
+      <a href="https://github.com/miskibin/synkopa"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#github"/></svg>GitHub</a>
+      <a class="get" href="https://github.com/miskibin/synkopa/releases/latest"><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#download"/></svg>Download</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <details class="menu" open>
+        <summary>Guides</summary>
+        <nav aria-label="Guides">
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#start"/></svg>Start here</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="setup.html">Install &amp; set up</a></li>
+            <li><a href="basics.html">How Synkopa works</a></li>
+            <li><a href="first-song.html">First song</a></li>
+            <li><a href="projects.html">Save &amp; recover projects</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#build"/></svg>Build a song</p>
+          <ul>
+            <li><a href="patterns.html">Write patterns</a></li>
+            <li><a href="midi.html">Set up &amp; record MIDI</a></li>
+            <li><a href="instruments.html">Play instruments</a></li>
+            <li><a href="arrangement.html">Arrange a song</a></li>
+            <li><a href="audio-editing.html">Edit audio clips</a></li>
+            <li><a href="audio-analysis.html" aria-current="page">Find chords &amp; stems</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#record"/></svg>Record &amp; finish</p>
+          <ul>
+            <li><a href="record.html">Record &amp; comp</a></li>
+            <li><a href="vocal-production.html">Produce vocals</a></li>
+            <li><a href="mix.html">Mix &amp; route</a></li>
+            <li><a href="automation.html">Automate controls</a></li>
+            <li><a href="mastering.html">Master &amp; measure</a></li>
+            <li><a href="export.html">Export &amp; share</a></li>
+          </ul>
+          <p><svg class="i" aria-hidden="true"><use href="images/ui-icons.svg#reference"/></svg>Reference</p>
+          <ul>
+            <li><a href="plugins.html">Plugin guide</a></li>
+            <li><a href="dynamics.html">EQ &amp; dynamics</a></li>
+            <li><a href="creative-effects.html">Creative &amp; repair effects</a></li>
+            <li><a href="cli.html">CLI &amp; coding agents</a></li>
+            <li><a href="reference.html">Shortcuts &amp; help</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><span aria-hidden="true">›</span><span>Build a song</span></nav>
+        <h1>Analyze and extract from audio</h1>
+        <p class="lede">Got a sample, a demo or a finished song and want to build on it? Synkopa can tell you its tempo and key, write its chords into a pattern, turn a sung melody into notes, and split a mixed song into drums, bass, vocals and the rest. Every result is a starting point: check it by ear before you build on it.</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#tempo-key">Find the tempo and key</a>
+        <a href="#chords">Turn chords into a pattern</a>
+        <a href="#midi">Turn a sung melody into notes</a>
+        <a href="#stems">Split a song into stems</a>
+        <a href="#offline">When a download or analysis fails</a>
+      </nav>
+
+      <article class="prose">
+        <section>
+          <h2 id="tempo-key">Find the tempo and key</h2>
+          <p>Matching your project's tempo to a sample keeps it on the grid, and knowing its key tells you which notes fit over it.</p>
+          <ol>
+            <li>Right-click the audio clip's name and choose <strong>Detect tempo, key and chords…</strong>.<span class="result">The dialog lists tempo candidates, key candidates and a strip of chords.</span></li>
+            <li>Play the clip and count along. Pick the BPM that matches the pulse you feel. Detectors often suggest half or double the real tempo, so the dialog shows those too.</li>
+            <li>Click <strong>Set tempo</strong>.<span class="result">The project takes that tempo, and the clip's length is adjusted so it still plays the same audio.</span></li>
+            <li>Check the key candidates against a held bass note or chord in the recording.</li>
+          </ol>
+          <p>To estimate the tempo and key of everything in the project instead, right-click the BPM display in the toolbar and choose <strong>Detect tempo and key from the project…</strong>.</p>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-tempo.webp"><img src="images/audio-analysis-tempo.webp" width="1080" height="834" alt="Tempo, key and chords dialog showing tempo candidates, key estimates, and a chord timeline." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 12%; --y: 17%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 84%; --y: 17%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 11%; --y: 36%" aria-hidden="true">3</span>
+              <span class="shot-pin" style="--x: 51%; --y: 75%" aria-hidden="true">4</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Tempo candidates: pick the one that matches the pulse.</li>
+                <li><strong>Set tempo</strong> applies it to the project.</li>
+                <li>Key candidates, which can also be sent to Pitch Correct.</li>
+                <li>Detected chords: click one, or drag across several, to send them to the Piano roll.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>No tempo found:</strong> the clip is too short or too quiet. Analyze a longer, clearer passage.</li>
+            <li><strong>No key found:</strong> drums alone have no clear key. Use a part with chords or bass.</li>
+            <li><strong>Result disagrees with your ears:</strong> trust your ears and leave the settings as they are.</li>
+          </ul>
+          <p>If a vocal insert has <a href="creative-effects.html#pitch-correct">Pitch Correct</a>, the dialog can pass it the detected key with one click.</p>
+        </section>
+
+        <section>
+          <h2 id="chords">Turn chords into a pattern</h2>
+          <p>Writing a recording's chords into a pattern lets you play them on your own instrument, or write a bass line and melody that fit.</p>
+          <ol>
+            <li>In the same dialog, click <strong>Download model</strong> if asked. Chord detection uses the ChordMini model, downloaded once.</li>
+            <li>Choose <strong>Simple</strong> for plain major and minor chords, or <strong>Detailed</strong> to include sevenths, suspended and diminished chords.</li>
+            <li>Click a chord, or drag across the strip to pick a range. <strong>Whole clip</strong> picks everything again.</li>
+            <li>Choose the instrument that should play the chords: an existing channel or <strong>New piano channel</strong>.</li>
+            <li>Click <strong>Send to piano roll</strong>.<span class="result">A new pattern with the chords is placed on the Playlist under the clip.</span></li>
+            <li>Play both together and fix any wrong chord or octave in the Piano roll.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 id="midi">Turn a sung melody into notes</h2>
+          <p>Converting a melody to MIDI notes lets an instrument double or replace the voice, or gives you the melody to edit in the Piano roll. It works best on one clear line, such as a solo vocal or a whistled idea.</p>
+          <ol>
+            <li>Right-click the clip's name and choose <strong>Convert to MIDI…</strong>.<span class="result">A preview shows the sung pitch and the notes that will be written.</span></li>
+            <li>Raise <strong>SHORTEST</strong> to drop very short notes, such as breaths and consonants.</li>
+            <li>Narrow <strong>LOWEST</strong> and <strong>HIGHEST</strong> to drop notes the detector put an octave too high or low.</li>
+            <li>Under <strong>Timing</strong>, keep <strong>As sung</strong>, or pick a grid to snap the notes to it.</li>
+            <li>Choose the channel that plays the notes: a new piano or one of yours.</li>
+            <li>Click <strong>Convert</strong>.<span class="result">A new pattern appears under the audio clip and opens in the Piano roll.</span></li>
+            <li>Play them together and fix wrong starts, lengths or missing notes.</li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-midi.webp"><img src="images/audio-analysis-midi.webp" width="1140" height="612" alt="Convert to MIDI dialog with a sung pitch trace, detected notes and conversion controls." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 7%; --y: 78%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 54%; --y: 49%" aria-hidden="true">2</span>
+              <span class="shot-pin" style="--x: 92%; --y: 94%" aria-hidden="true">3</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Shortest note and pitch range.</li>
+                <li>The detected notes over the sung pitch.</li>
+                <li><strong>Convert</strong> writes the notes to a pattern.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-midi-result.webp"><img src="images/audio-analysis-midi-result.webp" width="2160" height="1260" alt="Piano roll showing eleven notes after converting the demo melody." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 49%; --y: 56%" aria-hidden="true">1</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>The converted melody. Drag notes to fix their timing or pitch.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>Preview is empty:</strong> widen the note range, lower <strong>SHORTEST</strong> or pick another part of the clip.</li>
+            <li><strong>Two notes sung on the same pitch become one, or notes end too late:</strong> <strong>Better notes…</strong> points you to GAME, an optional note finder you download in the pitch editor.</li>
+            <li><strong>Mixed song, not a solo voice:</strong> <a href="#stems">extract the vocal stem</a> first and convert that.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="stems">Split a song into stems</h2>
+          <p><dfn>Stems</dfn> are the separate parts of a mixed recording: drums, bass, vocals and everything else. Splitting a song lets you remix it, practice over it without the vocal, or sample just the drums.</p>
+          <ol>
+            <li>Save the project.</li>
+            <li>Right-click the clip's name and choose <strong>Extract stems…</strong>.</li>
+            <li>Tick the parts you need: <strong>Drums</strong>, <strong>Bass</strong>, <strong>Other</strong> (keys, guitars, pads and the rest) and <strong>Vocals</strong>.</li>
+            <li>Click <strong>Extract</strong>. The first time, the button reads <strong>Download … and extract</strong> and also downloads the HTDemucs separation model once.<span class="result">A progress bar shows each stage. Separation takes a while; the dialog shows an estimate.</span></li>
+            <li>To keep working meanwhile, click <strong>Run in background</strong>. The progress stays in the corner; click it to come back. Don't edit the clip until it finishes.</li>
+            <li>When it is done, solo each stem and listen for bits of other instruments and watery artifacts.<span class="result">Each stem sits on a new track below the original, starting at the same beat. The original clip is muted.</span></li>
+          </ol>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-stems.webp"><img src="images/audio-analysis-stems.webp" width="690" height="615" alt="Extract stems dialog with the four available stem categories and first-download control." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 27%; --y: 23%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 73%; --y: 93%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Tick the stems you want.</li>
+                <li>Download the model if needed, and start.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-stems-result.webp"><img src="images/audio-analysis-stems-result.webp" width="1500" height="603" alt="Four extracted stems under their muted source clip." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 22%; --y: 12%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 25%; --y: 43%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>The original clip stays in place, muted.</li>
+                <li>The stems start at the same beat.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>One <kbd>Ctrl</kbd> + <kbd>Z</kbd> removes all the stems. Only the part of the clip that plays is separated, with its stretch, pitch, fades and gain; pitch-editor edits are not carried over. Clips longer than 30 minutes must be split first.</p>
+          <p>Want your own song's mixer tracks as separate files instead? That is <a href="export.html#stems">exporting stems</a>, not extracting them.</p>
+        </section>
+
+        <section>
+          <h2 id="offline">When a download or analysis fails</h2>
+          <p>Chord detection, stem separation and the optional note finder each need a model downloaded once. After that, they run on your computer without internet.</p>
+          <ul>
+            <li><strong>Download failed:</strong> the dialog explains why. Reconnect and click <strong>Try again</strong>.</li>
+            <li><strong>Audio file missing:</strong> relink the file (clip menu → <strong>Relink missing file…</strong>), then try again.</li>
+            <li><strong>Clip changed during separation:</strong> restore the clip and start again.</li>
+          </ul>
+          <figure class="annotated-shot">
+            <div class="shot-frame">
+              <a class="shot" href="images/audio-analysis-offline.webp"><img src="images/audio-analysis-offline.webp" width="690" height="684" alt="Stem extraction dialog after a simulated offline download failure." loading="lazy"></a>
+              <span class="shot-pin" style="--x: 32%; --y: 80%" aria-hidden="true">1</span>
+              <span class="shot-pin" style="--x: 86%; --y: 94%" aria-hidden="true">2</span>
+            </div>
+            <figcaption>
+              <ol>
+                <li>Why the model could not be downloaded.</li>
+                <li>Reconnect, then click <strong>Try again</strong>.</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <p>The screenshots on this page come from the demo project in a test build, where readings, downloads and separated audio are simulated.</p>
+          <p>Next: <a href="audio-editing.html">edit the clips</a>, <a href="mix.html">mix them</a> or <a href="export.html">export the song</a>.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
