@@ -10,7 +10,7 @@ import { t, type TranslationKey } from '../lib/i18n';
 import { commit } from '../state/edit';
 import { allocId, rawOf, S } from '../state/store';
 import { recordingNow } from '../state/automation';
-import { revealInPlaylist, say, setU, shiftTakesOpen, U } from '../state/ui';
+import { openMenu, revealInPlaylist, say, setU, shiftTakesOpen, U } from '../state/ui';
 import { modal } from '../ui/modal';
 
 const SHAPES = ['sine', 'tri', 'sawUp', 'sawDown', 'square', 'random'] as const;
@@ -184,9 +184,18 @@ export function LfoDialog() {
               </Show>
             </div>
             <label>{t('a.au.lfoRate')}</label>
-            <select value={String(rate())} onChange={e => setRate(+e.currentTarget.value || 1)}>
-              {LFO_RATES.map(r => <option value={String(r.b)}>{r.note}{fmtCycles(len(), r.b)}</option>)}
-            </select>
+            <button class="sel lfo-rate" onClick={e => {
+              const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+              // the app's own menu, with a check on the current rate: the browser's select
+              // popup is the one part of the dialog that cannot match the theme
+              openMenu(Math.round(r.left), Math.round(r.bottom + 4),
+                LFO_RATES.map(opt => ({
+                  t: 'item' as const, label: opt.note + fmtCycles(len(), opt.b),
+                  checked: rate() === opt.b, act: () => setRate(opt.b),
+                })), LFO_RATES.length * 26 + 20);
+            }}>
+              {LFO_RATES.find(r => r.b === rate())?.note ?? String(rate())}{fmtCycles(len(), rate())}
+            </button>
             <label>{t('a.au.lfoRange')}</label>
             <div style={{ display: 'flex', 'align-items': 'center', gap: '8px' }}>
               <span class="lfo-lab">{t('a.au.lfoDepth')}</span>
